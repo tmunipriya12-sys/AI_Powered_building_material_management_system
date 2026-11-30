@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Deliveries</title>
+
+    <link rel="stylesheet" href="css/deliveries.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>SNE Employee</h2>
+
+        <ul>
+          <li>
+            <a href="employee-dashboard.html">
+              <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="my-tasks.html">
+              <i class="fa-solid fa-list-check"></i> My Tasks
+            </a>
+          </li>
+
+          <li class="active">
+            <a href="deliveries.html">
+              <i class="fa-solid fa-truck"></i> Deliveries
+            </a>
+          </li>
+
+          <li>
+            <a href="profile.html">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <div class="topbar">
+          <h1>Deliveries</h1>
+
+          <div class="employee">
+            <span>Sales Executive</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <i class="fa-solid fa-search"></i>
+
+            <input type="text" id="searchInput" placeholder="Search Delivery" />
+          </div>
+
+          <select id="statusFilter">
+            <option value="">All</option>
+
+            <option>Assigned</option>
+
+            <option>Material Loaded</option>
+
+            <option>Vehicle Dispatched</option>
+
+            <option>Reached Area</option>
+
+            <option>Delivered</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Delivery</th>
+
+                <th>Customer</th>
+
+                <th>Address</th>
+
+                <th>Driver</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="deliveryTableBody">
+              <tr>
+                <td colspan="6">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/deliveries.js"></script>
+    <script src="../js/logout.js"></script>
+  </body>
+</html>

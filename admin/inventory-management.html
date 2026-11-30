@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Management</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/inventory-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white">
+              <i class="fa-solid fa-house"></i>Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="customer-management.html" style="color: white">
+              <i class="fa-solid fa-users"></i>Customer Management
+            </a>
+          </li>
+          <li>
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i>Employee Management
+            </a>
+          </li>
+          <li>
+            <a href="product-management.html" style="color: white">
+              <i class="fa-solid fa-box"></i>Products
+            </a>
+          </li>
+          <li class="active">
+            <a href="inventory-management.html" style="color: white">
+              <i class="fa-solid fa-warehouse"></i>Inventory
+            </a>
+          </li>
+          <li>
+            <a href="order-management.html" style="color: white">
+              <i class="fa-solid fa-cart-flatbed"></i>Orders
+            </a>
+          </li>
+          <li>
+            <a href="delivery-management.html" style="color: white">
+              <i class="fa-solid fa-truck"></i>Deliveries
+            </a>
+          </li>
+          <li>
+            <a href="review-management.html" style="color: white">
+              <i class="fa-solid fa-star"></i>Customer Reviews
+            </a>
+          </li>
+
+          <li>
+            <a href="settings.html" style="color: white">
+              <i class="fa-solid fa-gear"></i>Settings
+            </a>
+          </li>
+          <li>
+            <a href="login.html" style="color: white">
+              <i class="fa-solid fa-right-from-bracket"></i>Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="topbar">
+          <h1>Inventory Management</h1>
+          <div class="admin">
+            <img
+              src="images/admin.png"
+              onerror="this.src = '../images/user-placeholder.png'"
+            />
+            <span>Administrator</span>
+          </div>
+        </div>
+
+        <!-- Summary Cards (Matching Employee/Product Standard) -->
+        <section class="cards">
+          <div class="card">
+            <h2 id="cardTotalQty">0</h2>
+            <p>Total Stock Quantity</p>
+          </div>
+
+          <div class="card">
+            <h2 id="cardLowStock">0</h2>
+            <p>Low Stock Alerts</p>
+          </div>
+
+          <div class="card">
+            <h2 id="cardReorder">0</h2>
+            <p>Reorder Required</p>
+          </div>
+
+          <div class="card">
+            <h2 id="cardHealth">100%</h2>
+            <p>Inventory Health</p>
+          </div>
+        </section>
+
+        <!-- Inventory Toolbar -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchInventory"
+              placeholder="Search by Product Name or ID..."
+            />
+          </div>
+
+          <div>
+            <button class="export-btn" onclick="exportCSV()">
+              <i class="fa-solid fa-file-arrow-down"></i> Export Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="table-container">
+          <table id="inventoryTable">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Current Stock</th>
+                <th>Reorder Level</th>
+                <th>Updated At</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody">
+              <tr>
+                <td colspan="7" style="text-align: center">
+                  Loading inventory data...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Update Stock Modal -->
+        <div id="updateStockModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeUpdateStockModal()">&times;</span>
+            <h2>Update Inventory Stock</h2>
+            <hr />
+            <br />
+
+            <input type="hidden" id="updateStockID" />
+
+            <p><b>Product Name</b></p>
+            <input
+              type="text"
+              id="updateProductName"
+              class="edit-input"
+              readonly
+            /><br /><br />
+
+            <p><b>Current Stock Quantity</b></p>
+            <input
+              type="number"
+              id="updateCurrentStock"
+              class="edit-input"
+            /><br /><br />
+
+            <p><b>Reorder Threshold Level</b></p>
+            <input
+              type="number"
+              id="updateReorderLevel"
+              class="edit-input"
+            /><br /><br />
+
+            <button class="save-btn" onclick="saveStockUpdate()">
+              <i class="fa-solid fa-floppy-disk"></i> Save Stock Update
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/inventory-management.js"></script>
+  </body>
+</html>

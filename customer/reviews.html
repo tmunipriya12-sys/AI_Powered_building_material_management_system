@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Reviews | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="css/reviews.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+</head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h2>Sri Nageswara Enterprises</h2>
+      </div>
+      <nav>
+        <a href="customer-dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="ai-estimator.html">AI Estimator</a>
+        <a href="orders.html">My Orders</a>
+        <a href="delivery-tracking.html">Track Delivery</a>
+        <a href="reviews.html" class="active">Reviews</a>
+        <a href="profile.html">Profile</a>
+        <a href="javascript:void(0)" class="nav-logout-btn" onclick="confirmCustomerLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Customer Reviews</h1>
+      <p>
+        We value your feedback. Share your material quality and delivery
+        experience with Sri Nageswara Enterprises.
+      </p>
+    </section>
+
+    <!-- Review Submission Section -->
+    <section class="review-section">
+      <div class="review-card">
+        <h2>Write a Review</h2>
+        <form id="reviewForm">
+          <div class="input-group">
+            <label for="reviewerName">Your Name</label>
+            <input
+              type="text"
+              id="reviewerName"
+              readonly
+              style="background: #f1f5f9; cursor: not-allowed"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="productSelect">Select Product / Material</label>
+            <select id="productSelect" required>
+              <option value="">Loading materials...</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="ratingSelect">Rating</label>
+            <select id="ratingSelect" required>
+              <option value="5">⭐⭐⭐⭐⭐ 5 - Excellent Quality</option>
+              <option value="4">⭐⭐⭐⭐ 4 - Very Good</option>
+              <option value="3">⭐⭐⭐ 3 - Good</option>
+              <option value="2">⭐⭐ 2 - Fair</option>
+              <option value="1">⭐ 1 - Poor</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="reviewFeedback">Your Feedback</label>
+            <textarea
+              id="reviewFeedback"
+              rows="5"
+              placeholder="Share your experience about material durability, packaging, and on-site delivery..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i> Submit Review
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="testimonials">
+      <h2>Verified Customer Feedback</h2>
+      <div class="testimonial-grid" id="testimonialGrid">
+        <div class="loading-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading customer reviews...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Feedback Matters -->
+    <section class="feedback-info">
+      <h2>Why Your Feedback Matters</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <i class="fa-solid fa-comments"></i>
+          <h3>Improve Material Sourcing</h3>
+          <p>
+            Your inputs help us maintain strict aggregate quality control and
+            high-grade cement storage.
+          </p>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Guide Other Builders</h3>
+          <p>
+            Detailed reviews assist contractors and home builders in calculating
+            proper material specifications.
+          </p>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-award"></i>
+          <h3>Promote Transparency</h3>
+          <p>
+            Unfiltered customer ratings ensure trusted business ethics across
+            all construction dispatches.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Banner -->
+    <section class="contact-banner">
+      <h2>Need Any Assistance?</h2>
+      <p>
+        Contact Sri Nageswara Enterprises for bulk pricing, test certificates,
+        or delivery tracking.
+      </p>
+      <a href="products.html" class="contact-btn">Browse Products</a>
+    </section>
+
+    <!-- Left-Aligned Single-Column Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h2 id="footerCompanyName">Sri Nageswara Enterprises</h2>
+          <p>
+            Your complete partner for certified construction supplies across
+            Bengaluru and neighboring regions.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Navigation</h3>
+          <ul>
+            <li><a href="customer-dashboard.html">Customer Dashboard</a></li>
+            <li><a href="products.html">Products Catalog</a></li>
+            <li><a href="ai-estimator.html">AI Cost Estimator</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="delivery-tracking.html">Track Deliveries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <div class="contact-stacked-list">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="footerAddress"
+                >Ajjagondanahalli Village, Hoskote Taluk, Bengaluru</span
+              >
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span id="footerPhone">+91 8147190234</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span id="footerEmail">srinageswara.enterprise@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">
+        © 2026 <span id="copyCompanyName">Sri Nageswara Enterprises</span>. All
+        Rights Reserved.
+      </p>
+    </footer>
+
+    <script src="js/reviews.js"></script>
+    <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Global Logout Script -->
+  <script src="js/auth-guard.js"></script>
+</body>
+</html>

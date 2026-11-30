@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard</title>
+
+    <link rel="stylesheet" href="../customer/css/customer-dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <b>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img
+            src="../images/logo.png"
+            alt="Logo"
+            onerror="this.style.display = 'none'"
+          />
+          <h2>SNE</h2>
+        </div>
+
+        <div class="profile">
+          <img src="../images/customer.png" alt="Customer" id="sidebarAvatar" />
+          <h3 id="sidebarCustomerName">Welcome</h3>
+          <p>Customer Portal</p>
+        </div>
+
+        <ul>
+          <li class="active">
+            <a href="customer-dashboard.html">
+              <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="products.html">
+              <i class="fa-solid fa-box"></i> Products
+            </a>
+          </li>
+          <li>
+            <a href="ai-estimator.html">
+              <i class="fa-solid fa-calculator"></i> AI Estimator
+            </a>
+          </li>
+          <li>
+            <a href="orders.html">
+              <i class="fa-solid fa-box-archive"></i> My Orders
+            </a>
+          </li>
+          <li>
+            <a href="delivery-tracking.html">
+              <i class="fa-solid fa-truck"></i> Track Delivery
+            </a>
+          </li>
+          <li>
+            <a href="reviews.html">
+              <i class="fa-solid fa-star"></i> Reviews
+            </a>
+          </li>
+          <li>
+            <a href="profile.html">
+              <i class="fa-solid fa-user"></i> My Profile
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" class="nav-logout-btn" onclick="confirmCustomerLogout()">
+  <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Navigation -->
+        <header class="topbar">
+          <div>
+            <h2>Customer Dashboard</h2>
+            <p>Sri Nageswara Enterprises</p>
+          </div>
+          <div class="top-right">
+            <span class="welcome-tag" id="topNavCustomer">Hello!</span>
+            <img src="../images/customer.png" alt="Profile" />
+          </div>
+        </header>
+
+        <!-- Welcome Banner (Shows Customer's Name directly) -->
+        <section class="welcome">
+          <div class="welcome-text">
+            <h1>
+              Welcome Back, <span id="bannerCustomerName">Customer</span>! 👋
+            </h1>
+            <h3>Build Your Dream with Quality Materials</h3>
+            <p>
+              Browse premium construction materials, calculate estimation with
+              our AI tool, and track your delivery updates in real-time.
+            </p>
+            <a href="products.html" class="btn">Explore Products</a>
+          </div>
+          <div class="welcome-image">
+            <img
+              src="../images/dashboard-banner.png"
+              alt="Construction"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+        </section>
+
+        <!-- Quick Action Cards -->
+        <section class="quick-actions">
+          <div
+            class="action-card products"
+            onclick="location.href = 'products.html'"
+          >
+            <i class="fa-solid fa-box"></i>
+            <h3>Products</h3>
+            <p>Browse construction materials.</p>
+            <span>Open →</span>
+          </div>
+
+          <div
+            class="action-card estimator"
+            onclick="location.href = 'ai-estimator.html'"
+          >
+            <i class="fa-solid fa-calculator"></i>
+            <h3>AI Estimator</h3>
+            <p>Estimate materials and budget.</p>
+            <span>Open →</span>
+          </div>
+
+          <div
+            class="action-card delivery"
+            onclick="location.href = 'delivery-tracking.html'"
+          >
+            <i class="fa-solid fa-truck"></i>
+            <h3>Track Delivery</h3>
+            <p>Check live shipment tracking.</p>
+            <span>Open →</span>
+          </div>
+
+          <div
+            class="action-card profile-card"
+            onclick="location.href = 'profile.html'"
+          >
+            <i class="fa-solid fa-user"></i>
+            <h3>My Profile</h3>
+            <p>Manage your account info.</p>
+            <span>Open →</span>
+          </div>
+        </section>
+
+        <!-- ================= STACKED VERTICAL SECTIONS ================= -->
+        <section class="stacked-sections">
+          <!-- 1. Recent Orders Card -->
+          <div class="card">
+            <h2><i class="fa-solid fa-clipboard-list"></i> My Recent Orders</h2>
+            <div class="table-responsive">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Materials</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Delivery Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrders">
+                  <tr>
+                    <td
+                      colspan="6"
+                      style="text-align: center; padding: 25px; color: #777"
+                    >
+                      <i class="fa-solid fa-spinner fa-spin"></i> Loading
+                      orders...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. Current Delivery Card -->
+          <div class="card">
+            <h2>
+              <i class="fa-solid fa-truck-fast"></i> Current Delivery Status
+            </h2>
+            <div class="delivery-box" id="deliverySummary">
+              <p>Checking active shipments...</p>
+            </div>
+          </div>
+
+          <!-- 3. Profile Summary Card -->
+          <!-- 3. Profile Summary Card (Stacked One Below the Other) -->
+          <div class="card profile-card-vertical">
+            <h2><i class="fa-solid fa-address-card"></i> Profile Summary</h2>
+            <div class="profile-vertical-container">
+              <div class="profile-avatar-wrap">
+                <img
+                  src="../images/customer.png"
+                  alt="Customer"
+                  class="profile-avatar"
+                />
+                <div class="profile-avatar-title">
+                  <h3 id="profileSummaryName">-</h3>
+                  <span class="customer-tag">Verified Customer</span>
+                </div>
+              </div>
+
+              <div class="profile-vertical-list">
+                <div class="profile-vertical-item">
+                  <span class="lbl"
+                    ><i class="fa-solid fa-user"></i> Full Name</span
+                  >
+                  <span class="val" id="profileFullName">-</span>
+                </div>
+
+                <div class="profile-vertical-item">
+                  <span class="lbl"
+                    ><i class="fa-solid fa-envelope"></i> Email Address</span
+                  >
+                  <span class="val" id="profileSummaryEmail">-</span>
+                </div>
+
+                <div class="profile-vertical-item">
+                  <span class="lbl"
+                    ><i class="fa-solid fa-phone"></i> Contact Phone</span
+                  >
+                  <span class="val" id="profileSummaryPhone">-</span>
+                </div>
+
+                <div class="profile-vertical-item">
+                  <span class="lbl"
+                    ><i class="fa-solid fa-location-dot"></i> City /
+                    Address</span
+                  >
+                  <span class="val" id="profileSummaryCity">-</span>
+                </div>
+
+                <div class="profile-vertical-item">
+                  <span class="lbl"
+                    ><i class="fa-solid fa-calendar-check"></i> Member
+                    Since</span
+                  >
+                  <span class="val" id="profileMemberSince">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Statistics -->
+        <section class="statistics">
+          <div class="stat-card">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h2 id="statTotalOrders">0</h2>
+            <p>Total Orders</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2 id="statDelivered">0</h2>
+            <p>Completed Deliveries</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-star"></i>
+            <h2>5.0</h2>
+            <p>Customer Rating</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h2 id="statMemberSince">2026</h2>
+            <p>Customer Since</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/customer-dashboard.js"></script>
+    <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Global Logout Script -->
+  <script src="js/auth-guard.js"></script>
+  </body>
+</html>

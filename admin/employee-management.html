@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Employee Management</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/employee-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white"
+              ><i class="fa-solid fa-house"></i>Dashboard</a
+            >
+          </li>
+
+          <li>
+            <a href="customer-management.html" style="color: white"
+              ><i class="fa-solid fa-users"></i>Customer Management</a
+            >
+          </li>
+
+          <li class="active">
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i>
+              Employee Management
+            </a>
+          </li>
+
+          <li>
+            <a href="product-management.html" style="color: white"
+              ><i class="fa-solid fa-box"></i>Products</a
+            >
+          </li>
+
+          <li>
+            <a href="inventory-management.html" style="color: white"
+              ><i class="fa-solid fa-warehouse"></i>Inventory</a
+            >
+          </li>
+
+          <li>
+            <a href="order-management.html" style="color: white"
+              ><i class="fa-solid fa-cart-flatbed"></i>Orders</a
+            >
+          </li>
+
+          <li>
+            <a href="delivery-management.html" style="color: white"
+              ><i class="fa-solid fa-truck"></i> Deliveries</a
+            >
+          </li>
+
+          <li>
+            <a href="review-management.html" style="color: white">
+              <i class="fa-solid fa-star"></i>
+              Customer Reviews</a
+            >
+          </li>
+
+          <li>
+            <a href="settings.html" style="color: white"
+              ><i class="fa-solid fa-gear"></i> Settings</a
+            >
+          </li>
+
+          <li>
+            <a href="login.html" style="color: white"
+              ><i class="fa-solid fa-right-from-bracket"></i> Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+
+      <main class="content">
+        <div class="topbar">
+          <h1>Employee Management</h1>
+
+          <div class="admin">
+            <img src="images/admin.png" />
+
+            <span>Administrator</span>
+          </div>
+        </div>
+        <section class="cards">
+          <div class="card">
+            <h2 id="totalEmployees">0</h2>
+            <p>Total Employees</p>
+          </div>
+
+          <div class="card">
+            <h2 id="totalDrivers">0</h2>
+            <p>Total Drivers</p>
+          </div>
+
+          <div class="card">
+            <h2 id="totalSalesExecutives">0</h2>
+            <p>Sales Executive</p>
+          </div>
+
+          <div class="card">
+            <h2 id="activeEmployees">0</h2>
+            <p>Active Employees</p>
+          </div>
+        </section>
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchEmployee"
+              placeholder="Search Employee..."
+              onkeyup="searchEmployees()"
+            />
+          </div>
+
+          <select id="departmentFilter" onchange="filterEmployees()">
+            <option value="All">All Departments</option>
+            <option value="Sales Executive">Sales Executive</option>
+          </select>
+        </div>
+        <!-- Employee Table -->
+        <table id="employeeTable">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="employeeTableBody">
+            <tr>
+              <td colspan="7">Loading employees...</td>
+            </tr>
+          </tbody>
+        </table>
+        <section class="driver-section">
+          <div class="driver-header">
+            <h2>Driver Management</h2>
+
+            <button class="add-driver-btn" onclick="openAddDriverModal()">
+              <i class="fa-solid fa-plus"></i>
+              Add Driver
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              <input
+                type="text"
+                id="searchDriver"
+                placeholder="Search Driver..."
+                onkeyup="searchDriver()"
+              />
+            </div>
+          </div>
+
+          <table id="driverTable">
+            <thead>
+              <tr>
+                <th>Driver ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="driverTableBody">
+              <tr>
+                <td colspan="5">Loading drivers...</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div id="driverModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeDriverModal()"> &times; </span>
+
+            <h2>Add Driver</h2>
+
+            <hr />
+            <br />
+
+            <p><b>Driver ID</b></p>
+
+            <input
+              type="text"
+              id="driverID"
+              class="edit-input"
+              placeholder="Example: DRV001"
+            />
+
+            <br /><br />
+
+            <p><b>Driver Name</b></p>
+
+            <input type="text" id="driverName" class="edit-input" />
+
+            <br /><br />
+
+            <p><b>Phone Number</b></p>
+
+            <input type="text" id="driverPhone" class="edit-input" />
+
+            <br /><br />
+
+            <button class="save-btn" onclick="addDriver()">Add Driver</button>
+          </div>
+        </div>
+        <div id="editDriverModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeEditDriverModal()">
+              &times;
+            </span>
+
+            <h2>Edit Driver</h2>
+
+            <hr />
+            <br />
+
+            <input type="hidden" id="editDriverID" />
+
+            <p><b>Driver Name</b></p>
+
+            <input type="text" id="editDriverName" class="edit-input" />
+
+            <br /><br />
+
+            <p><b>Phone Number</b></p>
+
+            <input type="text" id="editDriverPhone" class="edit-input" />
+
+            <br /><br />
+
+            <p><b>Status</b></p>
+            <select id="editDriverStatus" class="edit-input">
+              <option value="Active">Active</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+            <br /><br />
+
+            <button class="save-btn" onclick="saveDriver()">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Employee Modal -->
+
+    <div id="employeeModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeEmployee()"> &times; </span>
+
+        <h2>Employee Profile</h2>
+
+        <hr />
+        <br />
+
+        <p>
+          <b>Employee ID :</b>
+          <span id="empID"></span>
+        </p>
+
+        <p>
+          <b>Name :</b>
+          <span id="empName"></span>
+        </p>
+
+        <p>
+          <b>Department :</b>
+          <span id="empDept"></span>
+        </p>
+
+        <p>
+          <b>Phone :</b>
+          <span id="empPhone"></span>
+        </p>
+
+        <p>
+          <b>Email :</b>
+          <span id="empEmail"></span>
+        </p>
+
+        <p>
+          <b>Status :</b>
+          <span id="empStatus"></span>
+        </p>
+      </div>
+    </div>
+    <div id="editEmployeeModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeEditEmployee()"> &times; </span>
+
+        <h2>Edit Employee</h2>
+
+        <hr />
+        <br />
+
+        <input type="hidden" id="editEmployeeID" />
+
+        <p><b>Name</b></p>
+
+        <input type="text" id="editEmployeeName" class="edit-input" />
+
+        <br /><br />
+
+        <p><b>Department</b></p>
+
+        <select id="editEmployeeDepartment" class="edit-input">
+          <option value="Sales Executive">Sales Executive</option>
+        </select>
+
+        <br /><br />
+
+        <p><b>Phone</b></p>
+
+        <input type="text" id="editEmployeePhone" class="edit-input" />
+
+        <br /><br />
+
+        <p><b>Email</b></p>
+
+        <input type="email" id="editEmployeeEmail" class="edit-input" />
+
+        <br /><br />
+
+        <p><b>Status</b></p>
+        <select id="editEmployeeStatus" class="edit-input">
+          <option value="Active">Active</option>
+          <option value="On Leave">On Leave</option>
+        </select>
+        <br /><br />
+
+        <button class="save-btn" onclick="saveEmployee()">Save Changes</button>
+      </div>
+    </div>
+    <script src="js/employee-management.js"></script>
+  </body>
+</html>

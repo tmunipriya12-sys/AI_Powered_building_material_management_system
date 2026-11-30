@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="css/orders.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h2>Sri Nageswara Enterprises</h2>
+      </div>
+      <nav>
+        <a href="customer-dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="ai-estimator.html">AI Estimator</a>
+        <a href="orders.html" class="active">My Orders</a>
+        <a href="delivery-tracking.html">Track Delivery</a>
+
+        <a href="reviews.html">Reviews</a>
+        <a href="profile.html">Profile</a>
+        <a
+          href="javascript:void(0)"
+          class="nav-logout-btn"
+          onclick="confirmCustomerLogout()"
+        >
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+      <h1>My Order History</h1>
+      <p>
+        Review all your current and past construction material orders and track
+        deliveries.
+      </p>
+    </section>
+
+    <!-- Orders Container -->
+    <main class="orders-container">
+      <div class="orders-header-bar">
+        <h2>All Orders (<span id="orderCount">0</span>)</h2>
+        <div class="search-filter-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="orderSearch"
+            placeholder="Search by Order ID or material..."
+            onkeyup="filterOrders()"
+          />
+        </div>
+      </div>
+
+      <!-- Dynamic Order List -->
+      <div class="orders-list" id="ordersList">
+        <div class="loading-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading your orders...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Left-Aligned Single-Column Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h2 id="footerCompanyName">Sri Nageswara Enterprises</h2>
+          <p>
+            Your complete partner for certified construction supplies across
+            Bengaluru and neighboring regions.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Navigation</h3>
+          <ul>
+            <li><a href="customer-dashboard.html">Customer Dashboard</a></li>
+            <li><a href="products.html">Products Catalog</a></li>
+            <li><a href="ai-estimator.html">AI Cost Estimator</a></li>
+            <li><a href="delivery-tracking.html">Track Deliveries</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <div class="contact-stacked-list">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="footerAddress"
+                >Ajjagondanahalli Village, Hoskote Taluk, Bengaluru</span
+              >
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span id="footerPhone">+91 8147190234</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span id="footerEmail">srinageswara.enterprise@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">
+        © 2026 <span id="copyCompanyName">Sri Nageswara Enterprises</span>. All
+        Rights Reserved.
+      </p>
+    </footer>
+
+    <script src="js/orders.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Global Logout Script -->
+    <script src="js/auth-guard.js"></script>
+  </body>
+</html>

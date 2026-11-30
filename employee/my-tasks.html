@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="css/my-tasks.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>SNE Employee</h2>
+        <ul>
+          <li>
+            <a href="employee-dashboard.html">
+              <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+          </li>
+          <li class="active">
+            <a href="my-tasks.html">
+              <i class="fa-solid fa-list-check"></i> My Tasks
+            </a>
+          </li>
+          <li>
+            <a href="deliveries.html">
+              <i class="fa-solid fa-truck"></i> Deliveries
+            </a>
+          </li>
+          <li>
+            <a href="profile.html">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <div class="topbar">
+          <h1>My Tasks</h1>
+          <div class="employee">
+            <span>Sales Executive</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="text" placeholder="Search Order or Driver..." />
+          </div>
+
+          <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In-Transit">In-Transit</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Materials</th>
+                <th>Total</th>
+                <th>Driver</th>
+                <th>Driver Status</th>
+                <th>Order Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody">
+              <tr>
+                <td colspan="9" style="text-align:center;">Loading tasks...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- Edit Assignment & Driver Status Modal -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeEdit()">&times;</span>
+        <h2>Manage Order & Driver</h2>
+        <hr />
+        <br />
+
+        <input type="hidden" id="orderID" />
+
+        <label for="driverSelect">Assign Driver</label>
+        <select id="driverSelect" onchange="onDriverSelectionChange()"></select>
+
+        <label for="driverStatusSelect">Driver Availability Status</label>
+        <select id="driverStatusSelect">
+          <option value="Active">Active</option>
+          <option value="On Leave">On Leave</option>
+        </select>
+
+        <label for="deliveryDate">Delivery Date</label>
+        <input type="date" id="deliveryDate" />
+
+        <button class="save-btn" onclick="saveTask()">Save Changes</button>
+      </div>
+    </div>
+
+    <script src="js/my-tasks.js"></script>
+    <script src="../js/logout.js"></script>
+  </body>
+</html>

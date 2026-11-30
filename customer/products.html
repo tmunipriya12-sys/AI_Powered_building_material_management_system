@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="css/products.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h2>Sri Nageswara Enterprises</h2>
+      </div>
+      <nav>
+        <a href="customer-dashboard.html">Dashboard</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="ai-estimator.html">AI Estimator</a>
+        <a href="orders.html">My Orders</a>
+        <a href="delivery-tracking.html">Track Delivery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="profile.html">Profile</a>
+        <a
+          href="javascript:void(0)"
+          class="nav-logout-btn"
+          onclick="confirmCustomerLogout()"
+        >
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+      <h1>Construction Materials</h1>
+      <p>
+        Premium quality building materials for every stage of your construction
+        project.
+      </p>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search cement, steel, bricks, sand..."
+          onkeyup="filterProducts()"
+        />
+        <button type="button" onclick="filterProducts()">Search</button>
+      </div>
+    </section>
+
+    <!-- Products Dynamic Grid -->
+    <section class="products-wrapper">
+      <div class="products-grid" id="productsGrid">
+        <div class="loading-box">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading construction materials...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="categories">
+      <div class="section-title">
+        <h2>Browse by Category</h2>
+        <p>Explore our core ranges of construction supplies.</p>
+      </div>
+
+      <div class="category-container">
+        <div class="category-card" onclick="searchCategory('Cement')">
+          <i class="fa-solid fa-building"></i>
+          <h3>Cement</h3>
+          <p>OPC, PPC & High-Strength Cement</p>
+        </div>
+        <div class="category-card" onclick="searchCategory('Steel')">
+          <i class="fa-solid fa-industry"></i>
+          <h3>Steel</h3>
+          <p>Fe500 & Fe550 TMT Bars</p>
+        </div>
+        <div class="category-card" onclick="searchCategory('Bricks')">
+          <i class="fa-solid fa-cubes"></i>
+          <h3>Bricks</h3>
+          <p>4, 6, & 8-Inch Standard Bricks</p>
+        </div>
+        <div class="category-card" onclick="searchCategory('Sand')">
+          <i class="fa-solid fa-mountain"></i>
+          <h3>Sand</h3>
+          <p>Plastering P Sand & M Sand</p>
+        </div>
+        <div class="category-card" onclick="searchCategory('Jelly')">
+          <i class="fa-solid fa-road"></i>
+          <h3>Aggregates</h3>
+          <p>20mm & 40mm Jelly Aggregate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+      <div class="section-title">
+        <h2>Why Choose Sri Nageswara Enterprises?</h2>
+        <p>
+          Reliable quality, competitive bulk pricing, and tracked on-site
+          delivery.
+        </p>
+      </div>
+
+      <div class="why-container">
+        <div class="why-card">
+          <i class="fa-solid fa-award"></i>
+          <h3>Certified Quality</h3>
+          <p>
+            All materials are sourced directly from trusted standard
+            manufacturers.
+          </p>
+        </div>
+        <div class="why-card">
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+          <h3>Transparent Rates</h3>
+          <p>Upfront, fair pricing without hidden transit markups.</p>
+        </div>
+        <div class="why-card">
+          <i class="fa-solid fa-truck-fast"></i>
+          <h3>Live Tracked Delivery</h3>
+          <p>
+            Real-time delivery milestones and dedicated driver assignment across
+            Bengaluru.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h2 id="footerCompanyName">Sri Nageswara Enterprises</h2>
+          <p>
+            Your complete partner for certified construction supplies across
+            Bengaluru and neighboring regions.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Navigation</h3>
+          <ul>
+            <li><a href="customer-dashboard.html">Customer Dashboard</a></li>
+            <li><a href="products.html">Products Catalog</a></li>
+            <li><a href="ai-estimator.html">AI Cost Estimator</a></li>
+            <li><a href="delivery-tracking.html">Track Deliveries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <div class="contact-stacked-list">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="footerAddress">Loading address...</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span id="footerPhone">Loading phone...</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span id="footerEmail">Loading email...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">
+        © 2026 <span id="copyCompanyName">Sri Nageswara Enterprises</span>. All
+        Rights Reserved.
+      </p>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Global Logout Script -->
+    <script src="js/auth-guard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+      }
+      .nav-public {
+        background: #143a73;
+        padding: 16px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-public a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .nav-public a.back-home {
+        color: #ffc107;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .contact-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+      .contact-info-card, .contact-form-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 14px rgba(20, 58, 115, 0.08);
+        border: 1px solid #e2e8f0;
+      }
+      .contact-info-card h2, .contact-form-card h2 {
+        color: #143a73;
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .info-item i {
+        font-size: 20px;
+        color: #ffc107;
+        margin-top: 4px;
+      }
+      .info-item h4 {
+        color: #143a73;
+        margin-bottom: 3px;
+      }
+      .info-item p, .info-item a {
+        color: #475569;
+        font-size: 14.5px;
+        text-decoration: none;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+      .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+      }
+      .submit-btn {
+        background: #143a73;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+      }
+      .submit-btn:hover {
+        background: #0b2c6a;
+      }
+      @media(max-width: 768px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-public">
+      <a href="../index.html" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+      </a>
+      <div style="display: flex; gap: 20px;">
+        <a href="products.html">Products</a>
+        <a href="estimator.html">Material Estimator</a>
+        <a href="about.html">About Us</a>
+      </div>
+    </header>
+
+    <main class="contact-container">
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h2>Get in Touch</h2>
+          
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <h4>Supply Depot & Office</h4>
+              <p id="cAddress">Ajjagondanahalli Village, Hoskote Taluk, Bengaluru</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <h4>Call Us Directly</h4>
+              <p><a id="cPhone1" href="tel:+918147190234">+91 8147190234</a></p>
+              <p><a id="cPhone2" href="#"></a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <h4>Email Inquiries</h4>
+              <p><a id="cEmail" href="mailto:srinageswara.enterprise@gmail.com">srinageswara.enterprise@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Load live details from backend
+      async function loadContactData() {
+        try {
+          const res = await fetch("http://127.0.0.1:5001/api/settings");
+          const data = await res.json();
+          if (data.success) {
+            if (data.company.address) document.getElementById("cAddress").innerText = data.company.address;
+            if (data.contact.primary_phone) {
+              const p1 = document.getElementById("cPhone1");
+              p1.innerText = data.contact.primary_phone;
+              p1.href = `tel:${data.contact.primary_phone}`;
+            }
+            if (data.contact.secondary_phone) {
+              const p2 = document.getElementById("cPhone2");
+              p2.innerText = data.contact.secondary_phone;
+              p2.href = `tel:${data.contact.secondary_phone}`;
+            }
+            if (data.contact.support_email) {
+              const em = document.getElementById("cEmail");
+              em.innerText = data.contact.support_email;
+              em.href = `mailto:${data.contact.support_email}`;
+            }
+          }
+        } catch (e) {
+          console.warn("Backend offline, using defaults.");
+        }
+      }
+      function handleInquiry(e) {
+        e.preventDefault();
+        alert("Thank you! We have received your inquiry and will contact you shortly.");
+        e.target.reset();
+      }
+      document.addEventListener("DOMContentLoaded", loadContactData);
+    </script>
+  </body>
+</html>

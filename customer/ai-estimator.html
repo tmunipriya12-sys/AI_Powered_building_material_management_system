@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Construction Estimator | Sri Nageswara Enterprises</title>
+    <link rel="stylesheet" href="css/ai-estimator.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <h2>Sri Nageswara Enterprises</h2>
+      </div>
+      <nav>
+        <a href="customer-dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="ai-estimator.html" class="active">AI Estimator</a>
+        <a href="orders.html">My Orders</a>
+        <a href="delivery-tracking.html">Track Delivery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="profile.html">Profile</a>
+        <a
+          href="javascript:void(0)"
+          class="nav-logout-btn"
+          onclick="confirmCustomerLogout()"
+        >
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>AI Construction Material Estimator</h1>
+      <p>
+        Configure structural dimensions on the left to review real-time
+        predicted quantities and dynamic material costs on the right.
+      </p>
+    </section>
+
+    <!-- MAIN WORKSPACE: SIDE-BY-SIDE LAYOUT -->
+    <main class="estimator-workspace">
+      <!-- LEFT COLUMN: INPUT FORM -->
+      <section class="form-card">
+        <h2><i class="fa-solid fa-calculator"></i> Project Dimensions</h2>
+        <form id="estimatorForm">
+          <div class="input-group">
+            <label for="construction_type">Structure Type</label>
+            <select id="construction_type" required>
+              <option value="Residential">Residential</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Office">Office</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="length_ft">Length (Feet)</label>
+            <input
+              type="number"
+              id="length_ft"
+              step="0.1"
+              placeholder="e.g. 40"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="width_ft">Width (Feet)</label>
+            <input
+              type="number"
+              id="width_ft"
+              step="0.1"
+              placeholder="e.g. 30"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="no_of_floors">Number of Floors</label>
+            <input
+              type="number"
+              id="no_of_floors"
+              min="1"
+              max="25"
+              placeholder="e.g. 2"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="slab_inch">Slab Thickness (Inches)</label>
+            <input
+              type="number"
+              id="slab_inch"
+              step="0.5"
+              value="5"
+              placeholder="Default: 5"
+              required
+            />
+          </div>
+
+          <button type="submit" class="estimate-btn" id="submitBtn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI
+            Estimation
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: RESULTS PANEL -->
+      <section class="results-panel">
+        <!-- Initial Placeholder State -->
+        <div class="placeholder-card" id="placeholderCard">
+          <i class="fa-solid fa-cubes"></i>
+          <h3>No Estimation Generated Yet</h3>
+          <p>
+            Fill out the building dimensions on the left and click
+            <strong>Generate AI Estimation</strong>.
+          </p>
+        </div>
+
+        <!-- Dynamic Results (Revealed upon submit) -->
+        <div
+          id="resultsContainer"
+          style="
+            display: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          "
+        >
+          <!-- 1. Estimated Units Table -->
+          <div class="result-card">
+            <h3>
+              <i class="fa-solid fa-list-check"></i> Estimated Material
+              Quantities
+            </h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>Predicted Quantity</th>
+                </tr>
+              </thead>
+              <tbody id="quantitiesTable">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 2. Cost Card (Directly below estimated quantities) -->
+          <div class="result-card cost-card">
+            <div class="cost-info">
+              <span>Estimated Project Material Cost</span>
+              <h2 id="totalCost">₹ 0.00</h2>
+            </div>
+            <i
+              class="fa-solid fa-wallet"
+              style="font-size: 36px; color: #ffb74d; opacity: 0.9"
+            ></i>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div>
+          <h3 id="footerCompanyName">Sri Nageswara Enterprises</h3>
+          <p>
+            Supplying structural and finishing materials across Bengaluru and
+            neighbouring regions.
+          </p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <a href="customer-dashboard.html">Dashboard</a><br />
+          <a href="products.html">Products</a><br />
+          <a href="delivery-tracking.html">Delivery Tracking</a><br />
+          <a href="profile.html">Profile</a>
+        </div>
+        <div>
+          <h3>Contact Support</h3>
+          <p id="footerAddress">📍 Bengaluru, Karnataka</p>
+          <p id="footerPhone">📞 +91 8147190234</p>
+          <p id="footerEmail">✉ srinageswara.enterprise@gmail.com</p>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">
+        © 2026 <span id="copyCompanyName">Sri Nageswara Enterprises</span>. All
+        Rights Reserved.
+      </p>
+    </footer>
+
+    <script src="js/ai-estimator.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Global Logout Script -->
+    <script src="js/auth-guard.js"></script>
+  </body>
+</html>

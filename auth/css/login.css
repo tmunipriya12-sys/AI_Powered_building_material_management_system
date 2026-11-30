@@ -1,0 +1,226 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef2f7;
+    height:100vh;
+}
+
+.container{
+    display:flex;
+    width:100%;
+    height:100vh;
+}
+
+/* ================= LEFT PANEL ================= */
+
+.left-panel{
+    width:50%;
+    background:url("../images/login-bg.jpg");
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+
+.logo{
+    width:130px;
+    margin-bottom:30px;
+}
+
+.overlay h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.overlay p{
+    font-size:18px;
+    line-height:32px;
+    max-width:520px;
+}
+
+/* ================= RIGHT PANEL ================= */
+
+.right-panel{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+}
+
+.login-box{
+    width:430px;
+}
+
+/* ================= SELECTOR ================= */
+
+.selector{
+    display:flex;
+    justify-content:space-between;
+    background:#edf2f8;
+    border-radius:10px;
+    padding:6px;
+    margin-bottom:35px;
+}
+
+.tab{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:14px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.tab i{
+    margin-right:8px;
+}
+
+.tab:hover{
+    background:#dfe8f3;
+}
+
+.tab.active{
+    background:#143A73;
+    color:white;
+}
+
+/* ================= TITLE ================= */
+
+.login-box h2{
+    color:#143A73;
+    margin-bottom:8px;
+    font-size:34px;
+}
+
+.login-box p{
+    color:#666;
+    margin-bottom:28px;
+}
+
+/* ================= INPUTS ================= */
+
+.input-box{
+    display:flex;
+    align-items:center;
+    border:1px solid #d8d8d8;
+    border-radius:10px;
+    margin-bottom:20px;
+    padding:15px;
+}
+
+.input-box i{
+    color:#143A73;
+    width:30px;
+    font-size:18px;
+}
+
+.input-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+/* ================= OPTIONS ================= */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+    font-size:14px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#143A73;
+    font-weight:600;
+}
+
+.options input{
+    margin-right:8px;
+}
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-btn{
+    width:100%;
+    border:none;
+    background:#FFC107;
+    color:#143A73;
+    font-size:18px;
+    font-weight:bold;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    background:#e0aa00;
+}
+
+/* ================= REGISTER ================= */
+
+#registerArea{
+    margin-top:25px;
+    text-align:center;
+    color:#555;
+}
+
+#registerArea a{
+    color:#143A73;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.back-home{
+    display:block;
+    margin-top:30px;
+    text-align:center;
+    text-decoration:none;
+    color:#143A73;
+    font-weight:600;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+.container{
+    flex-direction:column;
+}
+
+.left-panel{
+    width:100%;
+    height:300px;
+}
+
+.right-panel{
+    width:100%;
+    padding:50px 0;
+}
+
+.login-box{
+    width:90%;
+}
+
+.overlay h1{
+    font-size:34px;
+}
+
+.selector{
+    flex-direction:column;
+    gap:8px;
+}
+
+}

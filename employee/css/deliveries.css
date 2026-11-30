@@ -1,0 +1,182 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#eef3f8;
+}
+
+.container{
+display:flex;
+}
+
+.sidebar{
+width:250px;
+background:#143A73;
+min-height:100vh;
+padding:25px;
+color:white;
+}
+
+.sidebar h2{
+margin-bottom:35px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin:18px 0;
+}
+
+.sidebar a{
+color:white;
+text-decoration:none;
+display:flex;
+gap:12px;
+padding:10px;
+border-radius:8px;
+}
+
+.sidebar .active a,
+.sidebar a:hover{
+background:#FFC107;
+color:#143A73;
+font-weight:bold;
+}
+
+.content{
+flex:1;
+padding:30px;
+background:
+linear-gradient(rgba(255,255,255,.88),
+rgba(255,255,255,.88)),
+url("../images/truck.png");
+background-size:cover;
+background-attachment:fixed;
+}
+
+.topbar{
+background:white;
+padding:22px;
+border-radius:14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+margin-bottom:25px;
+}
+
+.employee{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.employee img{
+width:45px;
+height:45px;
+border-radius:50%;
+}
+
+.toolbar{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.search{
+background:white;
+padding:12px 16px;
+border-radius:10px;
+width:330px;
+display:flex;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.search input{
+border:none;
+outline:none;
+width:100%;
+margin-left:8px;
+}
+
+select{
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+background:white;
+}
+
+.table-container{
+background:white;
+padding:20px;
+border-radius:14px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#143A73;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+.status{
+padding:6px 14px;
+border-radius:30px;
+font-size:13px;
+font-weight:600;
+}
+
+.Assigned{
+background:#FFF3CD;
+color:#856404;
+}
+
+.MaterialLoaded{
+background:#D1ECF1;
+color:#0C5460;
+}
+
+.VehicleDispatched{
+background:#CCE5FF;
+color:#004085;
+}
+
+.ReachedArea{
+background:#E2D6F3;
+color:#5A2D82;
+}
+
+.Delivered{
+background:#D4EDDA;
+color:#155724;
+}
+
+.view{
+background:#0D6EFD;
+color:white;
+padding:9px 11px;
+border-radius:8px;
+text-decoration:none;
+}
+
+.view:hover{
+opacity:.9;
+}

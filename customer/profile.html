@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="css/profile.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <>
+    <!-- Header with Explicit Logout Option -->
+    <header class="header">
+      <div class="logo">
+        <h2>Sri Nageswara Enterprises</h2>
+      </div>
+      <nav>
+        <a href="customer-dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="ai-estimator.html">AI Estimator</a>
+        <a href="orders.html">My Orders</a>
+        <a href="delivery-tracking.html">Track Delivery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="javascript:void(0)" class="nav-logout-btn" onclick="confirmCustomerLogout()">
+  <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>My Profile</h1>
+      <p>Manage your account credentials, construction site address, and order activity.</p>
+    </section>
+
+    <!-- Profile Personal Info -->
+    <section class="profile-section">
+      <div class="profile-card">
+        <!-- Profile Avatar Box (Clean icon + auto gender switch) -->
+        <div class="profile-image">
+          <div class="avatar-circle" id="avatarCircle">
+            <i class="fa-solid fa-user-circle" id="avatarIcon"></i>
+          </div>
+          <h2 id="cardCustomerName">Loading...</h2>
+          <p id="cardCustomerRole">Valued Customer</p>
+        </div>
+
+        <div class="profile-details">
+          <h2>Personal Information</h2>
+
+          <form id="profileForm">
+            <div class="row">
+              <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="profFullName" placeholder="Enter your full name" required />
+              </div>
+
+              <div class="input-group">
+                <label>Email (Account ID)</label>
+                <input type="email" id="profEmail" readonly style="background:#f1f5f9; cursor:not-allowed;" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text" id="profPhone" placeholder="Enter contact phone" required />
+              </div>
+
+              <div class="input-group">
+                <label>Gender</label>
+                <select id="profGender">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Delivery Site Address / City</label>
+              <textarea id="profAddress" rows="3" placeholder="Enter site address, landmark, and pincode"></textarea>
+            </div>
+
+            <button type="submit" class="save-btn" id="saveProfileBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Account Information Stats -->
+    <section class="account-section">
+      <h2>Account Summary</h2>
+
+      <div class="account-grid">
+        <div class="account-card">
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>Member Since</h3>
+          <p id="statMemberSince">---</p>
+        </div>
+
+        <div class="account-card">
+          <i class="fa-solid fa-truck"></i>
+          <h3>Completed Deliveries</h3>
+          <p id="statDeliveries">---</p>
+        </div>
+
+        <div class="account-card">
+          <i class="fa-solid fa-star"></i>
+          <h3>Reviews Submitted</h3>
+          <p id="statReviews">---</p>
+        </div>
+
+        <div class="account-card">
+          <i class="fa-solid fa-cubes"></i>
+          <h3>Available Catalog</h3>
+          <p id="statCatalog">---</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Settings -->
+    <section class="security-section">
+      <div class="security-card">
+        <h2>Security & Account Access</h2>
+        <p>Ensure your account remains safe by changing your password periodically.</p>
+
+        <div class="security-buttons">
+          <button type="button" class="password-btn" id="changePasswordBtn">
+            <i class="fa-solid fa-key"></i> Change Password
+          </button>
+
+          <button type="button" class="logout-btn" id="cardLogoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout Account
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Support -->
+    <section class="contact-banner">
+      <h2>Need Site Delivery Assistance?</h2>
+      <p>Contact Sri Nageswara Enterprises directly for site delivery confirmations or bulk material quotes.</p>
+      <a href="products.html" class="contact-btn">Browse Materials</a>
+    </section>
+
+    <!-- Single-Column Left-Aligned Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h2 id="footerCompanyName">Sri Nageswara Enterprises</h2>
+          <p>Your complete partner for certified construction supplies across Bengaluru and neighboring regions.</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Navigation</h3>
+          <ul>
+            <li><a href="customer-dashboard.html">Customer Dashboard</a></li>
+            <li><a href="products.html">Products Catalog</a></li>
+            <li><a href="ai-estimator.html">AI Cost Estimator</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="delivery-tracking.html">Track Deliveries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <div class="contact-stacked-list">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="footerAddress">Ajjagondanahalli Village, Hoskote Taluk, Bengaluru</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span id="footerPhone">+91 8147190234</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span id="footerEmail">srinageswara.enterprise@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <p class="copyright">© 2026 <span id="copyCompanyName">Sri Nageswara Enterprises</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/profile.js"></script>
+    <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Global Logout Script -->
+  <script src="js/auth-guard.js"></script>
+</body>
+
+</html>

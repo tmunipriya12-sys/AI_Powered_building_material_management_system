@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Profile</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/deliveries.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <!-- SweetAlert2 (for prettier popups) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>SNE Employee</h2>
+        <ul>
+          <li>
+            <a href="employee-dashboard.html"
+              ><i class="fa-solid fa-house"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="my-tasks.html"
+              ><i class="fa-solid fa-list-check"></i> My Tasks</a
+            >
+          </li>
+          <li>
+            <a href="deliveries.html"
+              ><i class="fa-solid fa-truck"></i> Deliveries</a
+            >
+          </li>
+          <li class="active">
+            <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+          </li>
+          <li>
+            <a href="#" onclick="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="topbar">
+          <h1>My Profile</h1>
+        </div>
+
+        <div class="profile-layout">
+          <!-- Top Profile Banner -->
+          <section class="profile-card">
+            <div class="avatar-ring">
+              <img
+                src="../images/employee.png"
+                alt="Employee Photo"
+                class="avatar"
+                onerror="
+                  this.src =
+                    'https://ui-avatars.com/api/?name=Ravi+Kumar&background=0b1536&color=fff'
+                "
+              />
+            </div>
+            <div class="profile-title">
+              <h2 id="empName">Loading...</h2>
+              <span class="badge" id="empDept">Sales Executive</span>
+            </div>
+          </section>
+
+          <!-- 2-Column Split: Personal Details & Password Management -->
+          <div class="cards-grid">
+            <!-- Left: Information Card -->
+            <section class="card info-card">
+              <div class="card-header">
+                <i class="fa-solid fa-id-card"></i>
+                <h3>Personal Details</h3>
+              </div>
+
+              <div class="details-list">
+                <div class="detail-row">
+                  <span class="label"
+                    ><i class="fa-solid fa-hashtag"></i> Employee ID</span
+                  >
+                  <span class="val" id="empID">-</span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="label"
+                    ><i class="fa-solid fa-phone"></i> Phone</span
+                  >
+                  <span class="val" id="empPhone">-</span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="label"
+                    ><i class="fa-solid fa-envelope"></i> Email</span
+                  >
+                  <span class="val" id="empEmail">-</span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="label"
+                    ><i class="fa-solid fa-location-dot"></i> Address</span
+                  >
+                  <span class="val" id="empAddress">-</span>
+                </div>
+
+                <div class="detail-row">
+                  <span class="label"
+                    ><i class="fa-solid fa-calendar-days"></i> Joining
+                    Date</span
+                  >
+                  <span class="val" id="empJoin">-</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right: Password Management Card -->
+            <section class="card password-card">
+              <div class="card-header">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Change Password</h3>
+              </div>
+
+              <form
+                onsubmit="
+                  event.preventDefault();
+                  changePassword();
+                "
+                class="password-form"
+              >
+                <!-- Current Password -->
+                <div class="field-wrap">
+                  <label for="currentPass">Current Password</label>
+                  <div class="input-inner">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input
+                      type="password"
+                      id="currentPass"
+                      placeholder="Enter current password"
+                      required
+                    />
+                    <i
+                      class="fa-regular fa-eye toggle-pwd"
+                      onclick="toggleEye('currentPass', this)"
+                    ></i>
+                  </div>
+                </div>
+
+                <!-- New Password -->
+                <div class="field-wrap">
+                  <label for="newPass">New Password</label>
+                  <div class="input-inner">
+                    <i class="fa-solid fa-key input-icon"></i>
+                    <input
+                      type="password"
+                      id="newPass"
+                      placeholder="Enter new password"
+                      required
+                    />
+                    <i
+                      class="fa-regular fa-eye toggle-pwd"
+                      onclick="toggleEye('newPass', this)"
+                    ></i>
+                  </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="field-wrap">
+                  <label for="confirmPass">Confirm Password</label>
+                  <div class="input-inner">
+                    <i class="fa-solid fa-circle-check input-icon"></i>
+                    <input
+                      type="password"
+                      id="confirmPass"
+                      placeholder="Confirm new password"
+                      required
+                    />
+                    <i
+                      class="fa-regular fa-eye toggle-pwd"
+                      onclick="toggleEye('confirmPass', this)"
+                    ></i>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-update-pwd">
+                  <i class="fa-solid fa-arrow-rotate-right"></i> Update Password
+                </button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/profile.js"></script>
+    <script src="../js/logout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings | SNE Admin</title>
+
+    <!-- SweetAlert2 (CSS + JS) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white">
+              <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="customer-management.html" style="color: white">
+              <i class="fa-solid fa-users"></i> Customer Management
+            </a>
+          </li>
+          <li>
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i> Employee Management
+            </a>
+          </li>
+          <li>
+            <a href="product-management.html" style="color: white">
+              <i class="fa-solid fa-box"></i> Products
+            </a>
+          </li>
+          <li>
+            <a href="inventory-management.html" style="color: white">
+              <i class="fa-solid fa-warehouse"></i> Inventory
+            </a>
+          </li>
+          <li>
+            <a href="order-management.html" style="color: white">
+              <i class="fa-solid fa-cart-flatbed"></i> Orders
+            </a>
+          </li>
+          <li>
+            <a href="delivery-management.html" style="color: white">
+              <i class="fa-solid fa-truck"></i> Deliveries
+            </a>
+          </li>
+          <li>
+            <a href="review-management.html" style="color: white">
+              <i class="fa-solid fa-star"></i> Customer Reviews
+            </a>
+          </li>
+          <li class="active">
+            <a href="settings.html" style="color: white">
+              <i class="fa-solid fa-gear"></i> Settings
+            </a>
+          </li>
+          <li>
+            <a href="login.html" style="color: white">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <!-- TOPBAR -->
+        <div class="topbar">
+          <h1>Settings</h1>
+          <div class="admin">
+            <img
+              id="adminProfileImage"
+              src="images/admin.png"
+              onerror="this.src = '../images/user-placeholder.png'"
+              alt="Administrator"
+            />
+            <span id="topbarAdminName">Administrator</span>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <!-- NAVIGATION TABS -->
+          <nav class="settings-nav">
+            <button
+              type="button"
+              class="settings-tab active"
+              data-tab="company"
+            >
+              <i class="fa-solid fa-building"></i> Company Information
+            </button>
+            <button type="button" class="settings-tab" data-tab="contact">
+              <i class="fa-solid fa-address-book"></i> Contact Details
+            </button>
+            <button type="button" class="settings-tab" data-tab="password">
+              <i class="fa-solid fa-lock"></i> Password
+            </button>
+          </nav>
+
+          <!-- SETTINGS PANELS -->
+          <div class="settings-panels">
+            <!-- COMPANY INFORMATION -->
+            <section class="settings-panel active" id="panel-company">
+              <div class="panel-card">
+                <h2>Company Information</h2>
+                <p class="panel-sub">
+                  Update the company branding, registration address, and website
+                  details.
+                </p>
+
+                <form id="companyForm" novalidate>
+                  <div class="form-grid">
+                    <!-- LOGO -->
+                    <div class="form-group full">
+                      <label for="companyLogo">Company Logo</label>
+                      <div class="logo-upload">
+                        <img
+                          id="logoPreview"
+                          src="../images/logo.png"
+                          onerror="this.src = '../images/logo.png'"
+                          alt="Company logo"
+                        />
+                        <input
+                          type="file"
+                          id="companyLogo"
+                          name="companyLogo"
+                          accept="image/*"
+                        />
+                        <label for="companyLogo" class="upload-btn"
+                          >Change Logo</label
+                        >
+                      </div>
+                    </div>
+
+                    <!-- ADMIN / OWNER NAME -->
+                    <div class="form-group">
+                      <label for="adminNameInput">Admin / Owner Name</label>
+                      <input
+                        type="text"
+                        id="adminNameInput"
+                        placeholder="Owner / Admin Name"
+                        required
+                      />
+                    </div>
+
+                    <!-- COMPANY NAME -->
+                    <div class="form-group">
+                      <label for="companyName">Company Name</label>
+                      <input
+                        type="text"
+                        id="companyName"
+                        placeholder="Company Name"
+                        required
+                      />
+                    </div>
+
+                    <!-- WEBSITE -->
+                    <div class="form-group">
+                      <label for="companyWebsite">Website</label>
+                      <input
+                        type="url"
+                        id="companyWebsite"
+                        placeholder="https://example.com"
+                      />
+                    </div>
+
+                    <!-- CURRENCY -->
+                    <div class="form-group">
+                      <label for="companyCurrency">Currency</label>
+                      <select id="companyCurrency">
+                        <option value="INR">INR (₹)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                      </select>
+                    </div>
+
+                    <!-- REGISTERED ADDRESS -->
+                    <div class="form-group full">
+                      <label for="companyAddress">Registered Address</label>
+                      <textarea
+                        id="companyAddress"
+                        rows="3"
+                        placeholder="Registered Address"
+                        required
+                      ></textarea>
+                    </div>
+                  </div>
+
+                  <div class="panel-actions">
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <button type="reset" class="cancel-btn">Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- CONTACT DETAILS -->
+            <section class="settings-panel" id="panel-contact">
+              <div class="panel-card">
+                <h2>Contact Details</h2>
+                <p class="panel-sub">
+                  These details appear on customer-facing footers and order
+                  communications.
+                </p>
+
+                <form id="contactForm" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="primaryPhone"
+                        >Primary Phone (Phone 1) *</label
+                      >
+                      <input
+                        type="tel"
+                        id="primaryPhone"
+                        placeholder="+91 XXXXX XXXXX"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="secondaryPhone"
+                        >Secondary Phone (Phone 2)</label
+                      >
+                      <input
+                        type="tel"
+                        id="secondaryPhone"
+                        placeholder="+91 XXXXX XXXXX"
+                      />
+                    </div>
+
+                    <div class="form-group full">
+                      <label for="supportEmail">Support Email</label>
+                      <input
+                        type="email"
+                        id="supportEmail"
+                        placeholder="support@example.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="panel-actions">
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <button type="reset" class="cancel-btn">Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <!-- PASSWORD -->
+            <section class="settings-panel" id="panel-password">
+              <div class="panel-card">
+                <h2>Change Password</h2>
+                <p class="panel-sub">
+                  Update administrator access credentials.
+                </p>
+
+                <form id="passwordForm" novalidate>
+                  <div class="form-grid narrow">
+                    <div class="form-group full">
+                      <label for="currentPassword">Current Password</label>
+                      <div class="password-field">
+                        <input type="password" id="currentPassword" required />
+                        <button
+                          type="button"
+                          class="toggle-visibility"
+                          data-target="currentPassword"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="form-group full">
+                      <label for="newPassword">New Password</label>
+                      <div class="password-field">
+                        <input type="password" id="newPassword" required />
+                        <button
+                          type="button"
+                          class="toggle-visibility"
+                          data-target="newPassword"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="form-group full">
+                      <label for="confirmPassword">Confirm New Password</label>
+                      <div class="password-field">
+                        <input type="password" id="confirmPassword" required />
+                        <button
+                          type="button"
+                          class="toggle-visibility"
+                          data-target="confirmPassword"
+                        >
+                          <i class="fa-solid fa-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="panel-actions">
+                    <button type="submit" class="save-btn">
+                      Update Password
+                    </button>
+                    <button type="reset" class="cancel-btn">Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/settings.js"></script>
+  </body>
+</html>

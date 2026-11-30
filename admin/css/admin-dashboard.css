@@ -1,0 +1,261 @@
+body{
+
+background:#eef3fa;
+
+display:flex;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+width:270px;
+
+height:100vh;
+
+background:#143a73;
+
+color:white;
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+overflow:auto;
+
+}
+
+.logo{
+
+padding:30px;
+
+text-align:center;
+
+}
+
+.logo img{
+
+width:90px;
+
+margin:auto;
+
+margin-bottom:15px;
+
+}
+
+.logo h2{
+
+font-size:24px;
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+padding:0;
+
+}
+
+
+.sidebar li i{
+
+margin-right:15px;
+
+width:20px;
+
+}
+
+
+
+/* Main */
+
+.main{
+
+margin-left:270px;
+
+width:calc(100% - 270px);
+
+padding:30px;
+
+}
+
+/* Top */
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:white;
+
+padding:20px 30px;
+
+border-radius:12px;
+
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+}
+
+.top-icons{
+
+display:flex;
+
+align-items:center;
+
+gap:30px;
+
+}
+
+.top-icons i{
+
+font-size:22px;
+
+cursor:pointer;
+
+}
+
+.profile{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+.profile img{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+}
+
+/* =====================================================
+   WELCOME BANNER (LIGHT BLUE VIGNETTE)
+===================================================== */
+.welcome {
+  margin-top: 30px;
+  background: radial-gradient(circle at center, #ffffff 50%, #e8f4fc 80%, #cbe8fb 100%);
+  padding: 40px;
+  border-radius: 15px;
+  border: 1px solid #bde1f9;
+  box-shadow: 0 4px 15px rgba(20, 58, 115, 0.08);
+}
+
+.welcome h1 {
+  color: #143a73;
+  margin-bottom: 10px;
+}
+
+.date-time {
+  display: flex;
+  gap: 80px;
+  margin-top: 35px;
+}
+
+.date-time h3 {
+  margin-bottom: 10px;
+  color: #143a73;
+}
+
+/* =====================================================
+   SUMMARY CARDS (LIGHT BLUE VIGNETTE)
+===================================================== */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.card {
+  background: radial-gradient(circle at center, #ffffff 45%, #e8f4fc 78%, #cbe8fb 100%);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #bde1f9;
+  box-shadow: 0 5px 18px rgba(20, 58, 115, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 22px rgba(13, 110, 253, 0.15);
+}
+
+.card i {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 34px;
+  color: #143a73;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 16px;
+  color: #4b6b94;
+  font-weight: 600;
+}
+/* Card Colors */
+
+.customers i{
+
+color:#007bff;
+
+}
+
+.employees i{
+
+color:#6f42c1;
+
+}
+
+.products i{
+
+color:#fd7e14;
+
+}
+
+.orders i{
+
+color:#20c997;
+
+}
+
+.delivery i{
+
+color:#ffc107;
+
+}
+
+.revenue i{
+
+color:#198754;
+
+}
+
+.stock i{
+
+color:#dc3545;
+
+}
+
+.inventory i{
+
+color:#0d6efd;
+
+}

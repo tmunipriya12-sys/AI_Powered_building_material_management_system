@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Nageswara Enterprises</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/features.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <!-- ================= TOP BAR ================= -->
+    <div class="topbar">
+      <div class="left">
+        <span>
+          <i class="fa-solid fa-phone"></i>
+          <a
+            id="phoneLink"
+            href="#"
+            style="color: inherit; text-decoration: none"
+          >
+            <span id="phone">Loading...</span>
+          </a>
+        </span>
+        <span>
+          <i class="fa-solid fa-envelope"></i>
+          <a
+            id="emailLink"
+            href="#"
+            style="color: inherit; text-decoration: none"
+          >
+            <span id="email">Loading...</span>
+          </a>
+        </span>
+      </div>
+      <div class="right">
+        <span>
+          <i class="fa-regular fa-clock"></i>
+          <span id="workingHours">Mon - Sat: 8:00 AM - 7:00 PM</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav>
+      <div class="logo">
+        <a href="index.html">
+          <img
+            id="logo"
+            src="images/logo.png"
+            onerror="this.src = 'images/logo.png'"
+            alt="Sri Nageswara Enterprises Logo"
+          />
+        </a>
+      </div>
+
+      <!-- Top Navbar -->
+      <ul>
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="pages/products.html">Products</a></li>
+        <li><a href="pages/estimator.html">Material Estimator</a></li>
+        <li><a href="pages/about.html">About Us</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Hero Buttons -->
+
+      <div class="buttons">
+        <a href="auth/login.html" class="button login">
+          <i class="fa-regular fa-user"></i> Login
+        </a>
+        <a href="auth/register.html" class="button register">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </a>
+      </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="hero-content">
+        <h1>
+          BUILDING <br />
+          STRONG FOUNDATIONS <br />
+          WITH <span>QUALITY MATERIALS</span>
+        </h1>
+        <p>
+          Trusted suppliers of M Sand, P Sand, Cement, Steel, Bricks, Jelly and
+          construction materials across Bengaluru.
+        </p>
+        <div class="hero-btn">
+          <a href="customer/products.html" class="explore">Explore Products</a>
+          <a href="pages/estimator.html" class="estimate"
+            >Try Material Estimator</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="features">
+      <div class="feature-card">
+        <i class="fa-solid fa-award"></i>
+        <h3>Premium Quality</h3>
+        <p>High-quality construction materials from trusted brands.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-tags"></i>
+        <h3>Competitive Pricing</h3>
+        <p>Affordable prices with excellent value for every project.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>On-Time Delivery</h3>
+        <p>Timely delivery across Bengaluru and nearby regions.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Trusted Supplier</h3>
+        <p>Serving customers with quality materials and reliable service.</p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED PRODUCTS ================= -->
+    <section class="products">
+      <h2>OUR FEATURED PRODUCTS</h2>
+      <div class="product-slider-container">
+        <div class="product-grid" id="featuredProducts">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MATERIAL ESTIMATOR ================= -->
+    <section class="estimator">
+      <div class="estimator-left">
+        <img src="images/robot.png" alt="Material Estimator Bot" />
+      </div>
+      <div class="estimator-middle">
+        <h2>Not Sure What Materials You Need?</h2>
+        <p>
+          Use our Material Estimator to calculate the required construction
+          materials, estimated quantities and approximate project cost based on
+          your building details.
+        </p>
+      </div>
+      <div class="estimator-right">
+        <a href="pages/estimator.html" class="estimator-btn"
+          >Start Material Estimation</a
+        >
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="testimonial">
+      <h2>WHAT OUR CUSTOMERS SAY</h2>
+      <div class="testimonial-container" id="landingReviews">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>Good quality materials and timely delivery. Highly recommended.</p>
+          <h4>- Ramesh B.</h4>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>
+            The Material Estimator helped me understand approximately how much
+            material my project required.
+          </p>
+          <h4>- Sunitha M.</h4>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>Reasonable pricing and excellent customer support.</p>
+          <h4>- Prakash S.</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BUSINESS STATS ================= -->
+    <section class="stats">
+      <div>
+        <h2>1000+</h2>
+        <p>Happy Customers</p>
+      </div>
+      <div>
+        <h2>500+</h2>
+        <p>Projects Completed</p>
+      </div>
+      <div>
+        <h2>50+</h2>
+        <p>Quality Products</p>
+      </div>
+      <div>
+        <h2>10+</h2>
+        <p>Years of Trust</p>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h3 id="footerCompany">Sri Nageswara Enterprises</h3>
+          <p>
+            Your trusted supplier for quality construction materials across
+            Bengaluru.
+          </p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="customer/products.html">Products</a></li>
+            <li><a href="pages/estimator.html">Material Estimator</a></li>
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Products</h3>
+          <ul>
+            <li><a href="customer/products.html?category=Cement">Cement</a></li>
+            <li><a href="customer/products.html?category=Steel">Steel</a></li>
+            <li><a href="customer/products.html?category=M-Sand">M Sand</a></li>
+            <li><a href="customer/products.html?category=P-Sand">P Sand</a></li>
+            <li><a href="customer/products.html?category=Bricks">Bricks</a></li>
+            <li>
+              <a href="customer/products.html?category=Aggregates">Jelly</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p id="address">Ajjagondanahalli Village, Hoskote Taluk, Bengaluru</p>
+          <p><a id="footerPhone" href="tel:+918147190234">+91 8147190234</a></p>
+          <p>
+            <a id="footerEmail" href="mailto:srinageswara.enterprise@gmail.com"
+              >srinageswara.enterprise@gmail.com</a
+            >
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Sri Nageswara Enterprises. All Rights Reserved.
+      </div>
+    </footer>
+    <!-- ================= PRODUCT DETAILS POPUP MODAL ================= -->
+    <div id="productModal" class="modal-overlay" style="display: none">
+      <div class="modal-content">
+        <button
+          type="button"
+          class="close-btn"
+          onclick="window.closeModal()"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+        <div class="modal-body">
+          <div class="modal-img-wrapper">
+            <img id="modalImg" src="images/logo.png" alt="Product Image" />
+          </div>
+          <div class="modal-info">
+            <h2 id="modalTitle">Product Details</h2>
+
+            <div class="detail-row">
+              <span class="detail-label">Price per Unit</span>
+              <span class="detail-value price-highlight" id="modalPrice"
+                >₹0</span
+              >
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">Unit Type</span>
+              <span class="detail-value" id="modalUnit">unit</span>
+            </div>
+
+            <div class="detail-row desc-row">
+              <span class="detail-label">Description</span>
+              <p class="detail-value desc-text" id="modalDesc">
+                No description available.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

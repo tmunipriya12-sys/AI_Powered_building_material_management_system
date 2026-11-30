@@ -1,0 +1,10 @@
+product_id,product_name,unit,price_per_unit,description
+P001,Bricks (4 inch),Brick,30,Standard 4-inch bricks used for partition walls and small construction works.
+P002,Bricks (6 inch),Brick,36,Standard 6-inch bricks used for residential and commercial wall construction.
+P003,Bricks (8 inch),Brick,50,Standard 8-inch bricks used for load-bearing and exterior walls.
+P004,Jelly 20 mm,Ton,730,20 mm jelly used in concrete mixing and RCC works.
+P005,Jelly 40 mm,Ton,750,40 mm jelly used for foundations and heavy concrete works.
+P006,P Sand,Ton,1000,Plastering sand used for wall finishing and plastering.
+P007,M Sand,Ton,900,Manufactured sand used in construction as a replacement for river sand.
+P008,Steel,Ton,60000,Steel reinforcement used for structural construction.
+P009,Cement,Bag,350,"Cement used for masonry, plastering, and concrete works."

@@ -1,0 +1,287 @@
+/* =========================================================
+   SNE ADMIN — SHARED LAYOUT
+   Used by all Admin pages
+   ========================================================= */
+
+:root {
+    --navy: #143A73;
+    --navy-dark: #121e38;
+    --accent: #FFC107;
+
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --bg-light: #f4f6f9;
+    --white: #ffffff;
+}
+
+/* ================= GLOBAL LAYOUT ================= */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-light);
+    color: var(--text-dark);
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+
+    width: 260px;
+
+    min-height: 100vh;
+
+    flex-shrink: 0;
+
+    background: #143A73;
+
+    padding: 30px 20px;
+
+    color: white;
+
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+
+    text-align: center;
+
+    margin: 0 0 40px;
+
+    color: white;
+
+    font-size: 22px;
+}
+
+.sidebar ul {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.sidebar li {
+
+    margin: 18px 0;
+
+    width: 100%;
+}
+
+.sidebar a,
+.sidebar a:visited {
+
+    color: white;
+
+    text-decoration: none;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+
+    box-sizing: border-box;
+}
+
+.sidebar a i {
+
+    width: 18px;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+.sidebar a:hover {
+
+    background: #FFC107;
+
+    color: #143A73;
+}
+
+.sidebar li.active a {
+
+    background: #FFC107;
+
+    color: #143A73;
+
+    font-weight: bold;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.content {
+
+    flex: 1;
+
+    padding: 30px;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* ================= TOPBAR ================= */
+
+.topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+
+    margin: 0;
+
+    font-size: 26px;
+
+    color: #1f2937;
+}
+
+
+/* ================= ADMIN PROFILE ================= */
+
+.admin {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.admin img {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.admin span {
+
+    font-weight: 600;
+
+    color: #333;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+
+        width: 220px;
+
+        padding: 25px 12px;
+    }
+
+    .sidebar li {
+
+        margin: 12px 0;
+    }
+
+    .sidebar a {
+
+        padding: 10px;
+
+        font-size: 13px;
+    }
+
+    .content {
+
+        padding: 20px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .container {
+
+        flex-direction: column;
+    }
+
+    .sidebar {
+
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+
+        margin-bottom: 15px;
+    }
+
+    .sidebar ul {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 5px;
+    }
+
+    .sidebar li {
+
+        margin: 0;
+
+        width: auto;
+    }
+
+    .sidebar a {
+
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+    .content {
+
+        padding: 15px;
+    }
+
+    .topbar {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+}

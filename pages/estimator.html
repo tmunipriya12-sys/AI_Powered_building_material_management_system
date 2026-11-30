@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Material Estimator | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+      }
+      .nav-public {
+        background: #143a73;
+        padding: 16px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-public a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .nav-public a.back-home {
+        color: #ffc107;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .estimator-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .card-box {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 14px rgba(20, 58, 115, 0.08);
+        border: 1px solid #e2e8f0;
+      }
+      .card-box h1 {
+        font-size: 26px;
+        color: #143a73;
+        margin-bottom: 8px;
+      }
+      .card-box p.subtitle {
+        color: #64748b;
+        font-size: 14.5px;
+        margin-bottom: 25px;
+      }
+      .calc-form {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr auto;
+        gap: 15px;
+        align-items: flex-end;
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 30px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+      .form-group input, .form-group select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+      }
+      .calc-btn {
+        background: #ffc107;
+        color: #143a73;
+        font-weight: 700;
+        padding: 11px 22px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      .calc-btn:hover {
+        background: #e0a800;
+      }
+      .results-grid {
+        display: none;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .result-card {
+        background: radial-gradient(circle at center, #ffffff 45%, #e8f4fc 78%, #cbe8fb 100%);
+        border: 1px solid #bde1f9;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+      }
+      .result-card h4 {
+        color: #143a73;
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      .result-card .amount {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0b2c6a;
+      }
+      .result-card .unit {
+        font-size: 13px;
+        color: #64748b;
+      }
+      .total-cost-box {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        background: #143a73;
+        color: #ffffff;
+        border-radius: 10px;
+        text-align: center;
+      }
+      @media(max-width: 768px) {
+        .calc-form {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-public">
+      <a href="../index.html" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+      </a>
+      <div style="display: flex; gap: 20px;">
+        <a href="products.html">Products</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+    <main class="estimator-container">
+      <div class="card-box">
+        <h1><i class="fa-solid fa-calculator" style="color: #ffc107;"></i> AI Material Estimator</h1>
+        <p class="subtitle">
+          Calculate estimated materials and quantities needed for residential and commercial construction in Bengaluru.
+        </p>
+
+        <form class="calc-form" id="estimatorForm" onsubmit="calculateEstimate(event)">
+          <div class="form-group">
+            <label for="builtArea">Built-up Area (Sq. Ft) *</label>
+            <input type="number" id="builtArea" min="100" max="50000" placeholder="e.g. 1200" required />
+          </div>
+
+          <div class="form-group">
+            <label for="floors">Number of Floors</label>
+            <select id="floors">
+              <option value="1">Ground Floor (G)</option>
+              <option value="2">G + 1 Floor</option>
+              <option value="3">G + 2 Floors</option>
+              <option value="4">G + 3 Floors</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="buildType">Construction Quality</label>
+            <select id="buildType">
+              <option value="standard">Standard Quality</option>
+              <option value="premium">Premium Quality</option>
+            </select>
+          </div>
+
+          <button type="submit" class="calc-btn">
+            <i class="fa-solid fa-bolt"></i> Estimate
+          </button>
+        </form>
+
+        <div class="results-grid" id="resultsGrid">
+          <div class="result-card">
+            <h4>Cement</h4>
+            <div class="amount" id="resCement">0</div>
+            <div class="unit">Bags (50 kg)</div>
+          </div>
+          <div class="result-card">
+            <h4>Steel (TMT)</h4>
+            <div class="amount" id="resSteel">0</div>
+            <div class="unit">Metric Tons</div>
+          </div>
+          <div class="result-card">
+            <h4>M-Sand & P-Sand</h4>
+            <div class="amount" id="resSand">0</div>
+            <div class="unit">Tons / Loads</div>
+          </div>
+          <div class="result-card">
+            <h4>Bricks / Blocks</h4>
+            <div class="amount" id="resBricks">0</div>
+            <div class="unit">Solid Blocks (Units)</div>
+          </div>
+        </div>
+
+        <div class="total-cost-box" id="totalCostBox">
+          <h3 style="margin-bottom: 5px; font-weight: 500;">Estimated Material Cost Range</h3>
+          <h2 id="costEstimate" style="color: #ffc107; font-size: 28px;">₹0</h2>
+          <p style="font-size: 13px; color: #cbd5e1; margin-top: 6px;">
+            Based on current market wholesale rates in Bengaluru. Contact us directly for bulk contractor quotes.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function calculateEstimate(e) {
+        e.preventDefault();
+        const sqft = parseFloat(document.getElementById("builtArea").value) || 0;
+        const floors = parseInt(document.getElementById("floors").value) || 1;
+        const qualityMultiplier = document.getElementById("buildType").value === "premium" ? 1.15 : 1.0;
+
+        const totalArea = sqft * floors;
+
+        // Standard thumb-rule approximations
+        const cementBags = Math.round(totalArea * 0.42 * qualityMultiplier);
+        const steelTons = ((totalArea * 3.8 * qualityMultiplier) / 1000).toFixed(2);
+        const sandTons = Math.round((totalArea * 0.85 * qualityMultiplier) / 20); // ~Loads
+        const bricksCount = Math.round(totalArea * 8 * qualityMultiplier);
+
+        const approxCost = Math.round(totalArea * 950 * qualityMultiplier);
+
+        document.getElementById("resCement").innerText = cementBags.toLocaleString("en-IN");
+        document.getElementById("resSteel").innerText = steelTons;
+        document.getElementById("resSand").innerText = sandTons;
+        document.getElementById("resBricks").innerText = bricksCount.toLocaleString("en-IN");
+
+        document.getElementById("costEstimate").innerText = `₹${approxCost.toLocaleString("en-IN")} approx.`;
+
+        document.getElementById("resultsGrid").style.display = "grid";
+        document.getElementById("totalCostBox").style.display = "block";
+      }
+    </script>
+  </body>
+</html>

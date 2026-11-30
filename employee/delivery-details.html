@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- SweetAlert2 for modern popups -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery Details</title>
+    <link rel="stylesheet" href="css/deliveries.css" />
+    <link rel="stylesheet" href="css/delivery-details.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>SNE Employee</h2>
+        <ul>
+          <li>
+            <a href="employee-dashboard.html">
+              <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="my-tasks.html">
+              <i class="fa-solid fa-list-check"></i> My Tasks
+            </a>
+          </li>
+          <li class="active">
+            <a href="deliveries.html">
+              <i class="fa-solid fa-truck"></i> Deliveries
+            </a>
+          </li>
+          <li>
+            <a href="profile.html">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="top-nav-bar">
+          <a href="deliveries.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Deliveries
+          </a>
+          <h2 id="deliveryID">DEL...</h2>
+        </div>
+
+        <div class="grid">
+          <!-- Customer & Vehicle Info -->
+          <div class="card">
+            <h3>Delivery Details</h3>
+            <p>
+              <i class="fa-solid fa-user"></i> <strong>Customer:</strong>
+              <span id="customer">-</span>
+            </p>
+            <p>
+              <i class="fa-solid fa-phone"></i> <strong>Phone:</strong>
+              <span id="phone">-</span>
+            </p>
+            <p>
+              <i class="fa-solid fa-location-dot"></i> <strong>Address:</strong>
+              <span id="address">-</span>
+            </p>
+            <p>
+              <i class="fa-solid fa-id-badge"></i> <strong>Driver:</strong>
+              <span id="driver">-</span>
+            </p>
+            <p>
+              <i class="fa-solid fa-truck-moving"></i> <strong>Vehicle:</strong>
+              <span id="vehicle">-</span>
+            </p>
+          </div>
+
+          <!-- Materials Table -->
+          <div class="card">
+            <h3>Material Details</h3>
+            <table class="details-table">
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>Quantity</th>
+                  <th>Unit</th>
+                </tr>
+              </thead>
+              <tbody id="materialsBody">
+                <tr>
+                  <td colspan="3">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Status & Tracking Card -->
+        <!-- ================= CURRENT STATUS VERTICAL TIMELINE ================= -->
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3>Current Status</h3>
+            <div class="eta-badge" id="etaDisplay">
+              <i class="fa-regular fa-clock"></i> ETA:
+              <span id="etaVal">--</span>
+            </div>
+          </div>
+
+          <div class="vertical-timeline" id="timelineList">
+            <!-- Populated dynamically via JS matching the sketch -->
+          </div>
+        </div>
+
+        <!-- ================= UPDATE LOCATION & STATUS ================= -->
+        <div class="update-card">
+          <h3>Update Location</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Status</label>
+              <select id="statusSelect">
+                <option value="Dispatched">Dispatched</option>
+                <option value="Reached">Reached</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Location (Area / Landmark)</label>
+              <input
+                type="text"
+                id="currentLocation"
+                placeholder="e.g. Bommanahalli / G.B palya"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>ETA (Minutes, Optional)</label>
+              <input type="number" id="etaInput" placeholder="e.g. 35" />
+            </div>
+
+            <button class="btn-update" onclick="saveUpdate()">Update</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/delivery-details.js"></script>
+    <script src="../js/logout.js"></script>
+  </body>
+</html>

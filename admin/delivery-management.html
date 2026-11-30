@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Delivery Management</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/delivery-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- ================= SIDEBAR ================= -->
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white">
+              <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="customer-management.html" style="color: white">
+              <i class="fa-solid fa-users"></i> Customer Management
+            </a>
+          </li>
+          <li>
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i> Employee Management
+            </a>
+          </li>
+          <li>
+            <a href="product-management.html" style="color: white">
+              <i class="fa-solid fa-box"></i> Products
+            </a>
+          </li>
+          <li>
+            <a href="inventory-management.html" style="color: white">
+              <i class="fa-solid fa-warehouse"></i> Inventory
+            </a>
+          </li>
+          <li>
+            <a href="order-management.html" style="color: white">
+              <i class="fa-solid fa-cart-flatbed"></i> Orders
+            </a>
+          </li>
+          <li class="active">
+            <a href="delivery-management.html" style="color: white">
+              <i class="fa-solid fa-truck"></i> Deliveries
+            </a>
+          </li>
+
+          <li>
+            <a href="review-management.html" style="color: white">
+              <i class="fa-solid fa-star"></i> Customer Reviews
+            </a>
+          </li>
+
+          <li>
+            <a href="settings.html" style="color: white">
+              <i class="fa-solid fa-gear"></i> Settings
+            </a>
+          </li>
+          <li>
+            <a href="login.html" style="color: white">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- ================= CONTENT ================= -->
+
+      <main class="content">
+        <!-- ================= TOP BAR ================= -->
+
+        <div class="topbar">
+          <h1>Delivery Management</h1>
+
+          <div class="admin">
+            <img src="images/admin.png" />
+
+            <span>Administrator</span>
+          </div>
+        </div>
+
+        <!-- ================= SUMMARY CARDS ================= -->
+        <section class="cards">
+          <div class="card">
+            <h2 id="totalDeliveries">0</h2>
+            <p>Total Deliveries</p>
+          </div>
+
+          <div class="card">
+            <h2 id="pendingDeliveries">0</h2>
+            <p>Pending Deliveries</p>
+          </div>
+
+          <div class="card">
+            <h2 id="completedDeliveries">0</h2>
+            <p>Completed Deliveries</p>
+          </div>
+
+          <div class="card">
+            <h2 id="delayedDeliveries">0</h2>
+            <p>Delayed Deliveries</p>
+          </div>
+        </section>
+
+        <!-- ================= TOOLBAR ================= -->
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" id="searchInput" placeholder="Search Delivery" />
+          </div>
+
+          <div class="toolbar-right">
+            <select id="statusFilter">
+              <option>All Status</option>
+
+              <option>Assigned</option>
+
+              <option>Loading</option>
+
+              <option>In Transit</option>
+
+              <option>Delivered</option>
+
+              <option>Delayed</option>
+            </select>
+
+            <select id="driverFilter">
+              <option value="All">All Drivers</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ================= DELIVERY TABLE ================= -->
+        <div class="table-container">
+          <table id="deliveryTable">
+            <thead>
+              <tr>
+                <th>Delivery ID</th>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Driver</th>
+                <th>Vehicle</th>
+                <th>Delivery Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="deliveryTableBody">
+              <tr>
+                <td colspan="8">Loading deliveries...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ================= DELIVERY DETAILS MODAL ================= -->
+        <div id="deliveryModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2>Delivery Details</h2>
+            <hr />
+            <br />
+
+            <p><b>Delivery ID :</b> <span id="vDeliveryID"></span></p>
+            <p><b>Order ID :</b> <span id="vOrderID"></span></p>
+            <p><b>Customer :</b> <span id="vCustomer"></span></p>
+            <p><b>Driver :</b> <span id="vDriver"></span></p>
+            <p><b>Vehicle :</b> <span id="vVehicle"></span></p>
+            <p><b>Delivery Date :</b> <span id="vDate"></span></p>
+            <p><b>Delivery Time :</b> <span id="vTime"></span></p>
+            <p><b>Status :</b> <span id="vStatus"></span></p>
+            <p>
+              <b>Current Location :</b>
+              <span id="vLocation" style="color: #143a73; font-weight: 600"
+                >-</span
+              >
+            </p>
+
+            <p><b>Notes :</b></p>
+            <textarea id="vNotes" rows="4" readonly></textarea>
+          </div>
+        </div>
+
+        <!-- ================= UPDATE DELIVERY MODAL ================= -->
+
+        <div id="updateModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeUpdateModal()">&times;</span>
+
+            <h2>Update Delivery</h2>
+
+            <input type="hidden" id="updateDeliveryID" />
+
+            <label>Driver</label>
+
+            <select id="driverName"></select>
+
+            <label>Vehicle Number</label>
+
+            <input type="text" id="vehicleNumber" />
+
+            <label>Delivery Date</label>
+            <input type="date" id="deliveryDate" />
+
+            <label>Delivery Time (e.g. 02:30 PM)</label>
+            <input type="time" id="deliveryTime" />
+
+            <label>Status</label>
+            <select id="deliveryStatus">
+              <option value="Assigned">Assigned</option>
+              <option value="Loading">Loading</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Delayed">Delayed</option>
+            </select>
+
+            <label>Notes</label>
+
+            <textarea id="deliveryNotes" rows="4"></textarea>
+
+            <button class="assign save-btn" onclick="saveDelivery()">
+              Save Changes
+            </button>
+          </div>
+        </div>
+        <!-- TWO-CHOICE DELIVERY MODAL -->
+        <div id="deleteDeliveryModal" class="modal">
+          <div
+            class="modal-content"
+            style="max-width: 480px; text-align: center"
+          >
+            <span class="close" onclick="closeDeliveryActionModal()"
+              >&times;</span
+            >
+            <h2 style="color: #dc3545">
+              <i class="fa-solid fa-triangle-exclamation"></i> Manage Delivery
+            </h2>
+            <hr />
+            <p id="deleteDeliveryText" style="font-size: 16px; margin: 20px 0">
+              What action would you like to perform?
+            </p>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 20px;
+              "
+            >
+              <button
+                type="button"
+                style="
+                  background: #fd7e14;
+                  color: white;
+                  padding: 12px;
+                  font-weight: 600;
+                "
+                onclick="confirmCancelDeliveryAndOrder()"
+              >
+                <i class="fa-solid fa-ban"></i> Cancel Order & Delivery
+              </button>
+
+              <button
+                type="button"
+                style="
+                  background: #dc3545;
+                  color: white;
+                  padding: 12px;
+                  font-weight: 600;
+                "
+                onclick="confirmPermanentDeleteDelivery()"
+              >
+                <i class="fa-solid fa-trash"></i> Delete Delivery Record
+                Permanently
+              </button>
+
+              <button
+                type="button"
+                style="background: #6c757d; color: white; padding: 10px"
+                onclick="closeDeliveryActionModal()"
+              >
+                Back / Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="js/delivery-management.js"></script>
+  </body>
+</html>

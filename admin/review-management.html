@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Review Management</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/review-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- ================= SIDEBAR ================= -->
+
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white">
+              <i class="fa-solid fa-house"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="customer-management.html" style="color: white">
+              <i class="fa-solid fa-users"></i>
+              Customer Management
+            </a>
+          </li>
+
+          <li>
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i>
+              Employee Management
+            </a>
+          </li>
+
+          <li>
+            <a href="product-management.html" style="color: white">
+              <i class="fa-solid fa-box"></i>
+              Products
+            </a>
+          </li>
+
+          <li>
+            <a href="inventory-management.html" style="color: white">
+              <i class="fa-solid fa-warehouse"></i>
+              Inventory
+            </a>
+          </li>
+
+          <li>
+            <a href="order-management.html" style="color: white">
+              <i class="fa-solid fa-cart-shopping"></i>
+              Orders
+            </a>
+          </li>
+
+          <li>
+            <a href="delivery-management.html" style="color: white">
+              <i class="fa-solid fa-truck"></i>
+              Deliveries
+            </a>
+          </li>
+
+
+          <li class="active">
+            <a href="review-management.html">
+              <i class="fa-solid fa-star"></i>
+              Customer Reviews
+            </a>
+          </li>
+
+          <li>
+            <a href="settings.html" style="color: white">
+              <i class="fa-solid fa-gear"></i>
+              Settings
+            </a>
+          </li>
+
+          <li>
+            <a href="../auth/login.html">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- ================= CONTENT ================= -->
+
+      <main class="content">
+        <!-- ================= TOPBAR ================= -->
+
+        <div class="topbar">
+          <h1>Review Management</h1>
+
+          <div class="admin">
+            <img src="images/admin.png" />
+
+            <span>Administrator</span>
+          </div>
+        </div>
+
+        <!-- ================= SUMMARY CARDS ================= -->
+
+        <section class="cards">
+          <div class="card">
+            <h2 id="totalReviews">0</h2>
+            <p>Total Reviews</p>
+          </div>
+
+          <div class="card">
+            <h2 id="averageRating">0.0 ★</h2>
+            <p>Average Rating</p>
+          </div>
+
+          <div class="card">
+            <h2 id="fiveStar">0</h2>
+            <p>5 Star Reviews</p>
+          </div>
+
+          <div class="card">
+            <h2 id="fourStar">0</h2>
+            <p>4 Star Reviews</p>
+          </div>
+        </section>
+
+        <!-- ================= TOOLBAR ================= -->
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+              type="text"
+              id="searchReview"
+              placeholder="Search by customer name, product or review"
+            />
+          </div>
+
+          <div class="toolbar-right">
+            <select id="ratingFilter">
+              <option value="all">All Ratings</option>
+              <option value="5">★★★★★ (5 Star)</option>
+              <option value="4">★★★★☆ (4 Star)</option>
+              <option value="3">★★★☆☆ (3 Star)</option>
+              <option value="2">★★☆☆☆ (2 Star)</option>
+              <option value="1">★☆☆☆☆ (1 Star)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ================= REVIEW TABLE ================= -->
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Review ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Rating</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="reviewTableBody">
+              <tr>
+                <td colspan="6">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ================= VIEW REVIEW MODAL ================= -->
+
+        <div class="modal" id="viewModal">
+          <div class="modal-content">
+            <span class="close" onclick="closeViewModal()"> &times; </span>
+
+            <h2>Review Details</h2>
+
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Review ID</h4>
+                <p id="reviewID"></p>
+              </div>
+
+              <div class="detail-card">
+                <h4>Customer Name</h4>
+                <p id="customerName"></p>
+              </div>
+
+              <div class="detail-card">
+                <h4>Product</h4>
+                <p id="productName"></p>
+              </div>
+
+              <div class="detail-card">
+                <h4>Rating</h4>
+                <p id="rating"></p>
+              </div>
+
+              <div class="detail-card">
+                <h4>Date</h4>
+                <p id="reviewDate"></p>
+              </div>
+            </div>
+
+            <label>Customer Review</label>
+            <textarea id="reviewMessage" rows="6" readonly> </textarea>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/review-management.js"></script>
+  </body>
+</html>

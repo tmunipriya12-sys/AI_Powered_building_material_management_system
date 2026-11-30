@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/admin-dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img src="images/logo.png">
+
+<h2>SNE Admin</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+    <a href="admin-dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+</li>
+
+<li><a href="customer-management.html" style="color:white"><i class="fa-solid fa-users"></i>Customer Management</a></li>
+
+<li><a href="employee-management.html" style="color:white"><i class="fa-solid fa-user-tie"></i>Employee Management</a></li>
+
+<li><a href="product-management.html" style="color:white"><i class="fa-solid fa-box"></i>Products</a></li>
+
+<li><a href="inventory-management.html" style="color:white"><i class="fa-solid fa-warehouse"></i>Inventory</a></li>
+
+<li><a href="order-management.html" style="color:white"><i class="fa-solid fa-cart-flatbed"></i>Orders</a></li>
+
+<li>
+<a href="delivery-management.html" style="color:white"><i class="fa-solid fa-truck"></i>
+Deliveries</a>
+</li>
+
+<li>
+<a href="review-management.html" style="color:white">
+<i class="fa-solid fa-star"></i>
+Customer Reviews</a>
+</li>
+
+<li>
+<a href="settings.html" style="color:white">
+<i class="fa-solid fa-gear"></i>
+Settings</a>
+</li>
+
+<li>
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<!-- Top Navbar -->
+
+<div class="topbar">
+
+<div>
+
+<h2>Dashboard</h2>
+
+</div>
+
+<div class="top-icons">
+
+<i class="fa-regular fa-bell"></i>
+
+<div class="profile">
+
+<img src="images/admin.png">
+
+<span>Administrator</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Welcome Card -->
+
+<div class="welcome">
+
+<h1>Welcome, Administrator</h1>
+
+<p>
+
+Sri Nageswara Enterprises Management Portal
+
+</p>
+
+<div class="date-time">
+
+<div>
+
+<h3>Current Date</h3>
+
+<p id="date"></p>
+
+</div>
+
+<div>
+
+<h3>Current Time</h3>
+
+<p id="time"></p>
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= SUMMARY CARDS ================= -->
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+<section class="summary-cards">
+
+    <div class="card customers">
+        <i class="fa-solid fa-users"></i>
+        <h2 id="totalCustomers">0</h2>
+        <p>Total Customers</p>
+    </div>
+
+    <div class="card employees">
+        <i class="fa-solid fa-user-tie"></i>
+        <h2 id="totalEmployees">0</h2>
+        <p>Total Employees</p>
+    </div>
+
+    <div class="card products">
+        <i class="fa-solid fa-box"></i>
+        <h2 id="totalProducts">0</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div class="card orders">
+        <i class="fa-solid fa-cart-flatbed"></i>
+        <h2 id="totalOrders">N/A</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="card delivery">
+        <i class="fa-solid fa-truck"></i>
+        <h2 id="pendingDeliveries">N/A</h2>
+        <p>Pending Deliveries</p>
+    </div>
+
+    <div class="card revenue">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <h2 id="monthlyRevenue">₹0</h2>
+        <p>Monthly Revenue</p>
+    </div>
+
+    <div class="card stock">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h2 id="lowStockAlerts">0</h2>
+        <p>Low Stock Alerts</p>
+    </div>
+
+    <div class="card inventory">
+        <i class="fa-solid fa-warehouse"></i>
+        <h2 id="inventoryStatus">0%</h2>
+        <p>Inventory Status</p>
+    </div>
+
+</section>
+
+<script src="js/admin.js"></script>
+
+</body>
+
+</html>

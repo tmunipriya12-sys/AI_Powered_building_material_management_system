@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/product-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white">
+              <i class="fa-solid fa-house"></i>Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="customer-management.html" style="color: white">
+              <i class="fa-solid fa-users"></i>Customer Management
+            </a>
+          </li>
+
+          <li>
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i>Employee Management
+            </a>
+          </li>
+
+          <li class="active">
+            <a href="product-management.html" style="color: white">
+              <i class="fa-solid fa-box"></i>Products
+            </a>
+          </li>
+
+          <li>
+            <a href="inventory-management.html" style="color: white">
+              <i class="fa-solid fa-warehouse"></i>Inventory
+            </a>
+          </li>
+
+          <li>
+            <a href="order-management.html" style="color: white">
+              <i class="fa-solid fa-cart-flatbed"></i>Orders
+            </a>
+          </li>
+
+          <li>
+            <a href="delivery-management.html" style="color: white">
+              <i class="fa-solid fa-truck"></i> Deliveries
+            </a>
+          </li>
+
+
+          <li>
+            <a href="review-management.html" style="color: white">
+              <i class="fa-solid fa-star"></i>Customer Reviews
+            </a>
+          </li>
+
+          <li>
+            <a href="settings.html" style="color: white">
+              <i class="fa-solid fa-gear"></i> Settings
+            </a>
+          </li>
+
+          <li>
+            <a href="login.html" style="color: white">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="topbar">
+          <h1>Product Management</h1>
+
+          <div class="admin">
+            <img
+              src="images/admin.png"
+              onerror="this.src = '../images/user-placeholder.png'"
+            />
+            <span>Administrator</span>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <section class="cards">
+          <div class="card">
+            <h2 id="totalProducts">0</h2>
+            <p>Total Products</p>
+          </div>
+
+          <div class="card">
+            <h2 id="availableProducts">0</h2>
+            <p>Available Products</p>
+          </div>
+
+          <div class="card">
+            <h2 id="lowStock">0</h2>
+            <p>Low Stock</p>
+          </div>
+        </section>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchProduct"
+              placeholder="Search Product..."
+              onkeyup="searchProduct()"
+            />
+          </div>
+
+          <button class="add-product-btn" onclick="openAdd()">
+            <i class="fa-solid fa-plus"></i> Add Product
+          </button>
+        </div>
+
+        <!-- Product Table -->
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>Unit</th>
+              <th>Price / Unit</th>
+              <th>Status</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="productTableBody">
+            <tr>
+              <td colspan="8">Loading products...</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Product Details Modal -->
+        <div id="productModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeProduct()">&times;</span>
+            <h2>Product Details</h2>
+            <hr />
+            <br />
+
+            <div class="product-view">
+              <img id="productImage" class="popup-image" />
+              <p><b>Product ID :</b> <span id="pID"></span></p>
+              <p><b>Product Name :</b> <span id="pName"></span></p>
+              <p><b>Unit :</b> <span id="pUnit"></span></p>
+              <p><b>Price :</b> ₹<span id="pPrice"></span></p>
+              <p><b>Available Stock :</b> <span id="pStock"></span></p>
+              <p><b>Status :</b> <span id="pStatus"></span></p>
+              <p><b>Description :</b> <span id="pDescription"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Product Modal -->
+        <div id="addModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeAdd()">&times;</span>
+            <h2>Add Product</h2>
+            <hr />
+            <br />
+
+            <p><b>Product ID</b></p>
+            <input
+              id="addID"
+              class="edit-input"
+              placeholder="Example: P010"
+            /><br /><br />
+
+            <p><b>Product Name</b></p>
+            <input id="addName" class="edit-input" /><br /><br />
+
+            <p><b>Billing Unit</b></p>
+            <select id="addUnit" class="edit-input">
+              <option value="Brick">Brick</option>
+              <option value="Ton">Ton</option>
+              <option value="Bag">Bag</option></select
+            ><br /><br />
+
+            <p><b>Price (₹)</b></p>
+            <input id="addPrice" type="number" class="edit-input" /><br /><br />
+
+            <p><b>Product Image</b></p>
+            <select id="addImage" class="edit-input">
+              <option value="bricks.png">Bricks</option>
+              <option value="cement.png">Cement</option>
+              <option value="steel.png">Steel</option>
+              <option value="jelly.png">Jelly</option>
+              <option value="msand.png">M Sand</option>
+              <option value="psand.png">P Sand</option></select
+            ><br /><br />
+
+            <p><b>Description</b></p>
+            <textarea id="addDescription" class="edit-input"></textarea
+            ><br /><br />
+
+            <button class="save-btn" onclick="addProduct()">Add Product</button>
+          </div>
+        </div>
+
+        <!-- Edit Product Modal -->
+        <div id="editModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeEdit()">&times;</span>
+            <h2>Edit Product</h2>
+            <hr />
+            <br />
+
+            <input type="hidden" id="editID" />
+
+            <p><b>Product Image</b></p>
+            <select id="editImage" class="edit-input">
+              <option value="bricks.png">Bricks</option>
+              <option value="cement.png">Cement</option>
+              <option value="steel.png">Steel</option>
+              <option value="jelly.png">Jelly</option>
+              <option value="msand.png">M Sand</option>
+              <option value="psand.png">P Sand</option></select
+            ><br /><br />
+
+            <p><b>Product Name</b></p>
+            <input type="text" id="editName" class="edit-input" /><br /><br />
+
+            <p><b>Billing Unit</b></p>
+            <select id="editUnit" class="edit-input">
+              <option value="Brick">Brick</option>
+              <option value="Piece">Piece</option>
+              <option value="Ton">Ton</option>
+              <option value="Bag">Bag</option>
+              <option value="Load">Load</option></select
+            ><br /><br />
+
+            <p><b>Price (₹)</b></p>
+            <input
+              type="number"
+              id="editPrice"
+              class="edit-input"
+            /><br /><br />
+
+            <p><b>Description</b></p>
+            <textarea id="editDescription" class="edit-input"></textarea
+            ><br /><br />
+
+            <button class="save-btn" onclick="updateProduct()">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/product-management.js"></script>
+  </body>
+</html>

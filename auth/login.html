@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="css/login.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- LEFT PANEL -->
+
+      <div class="left-panel">
+        <div class="overlay"></div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+
+      <div class="right-panel">
+        <div class="login-box">
+          <!-- LOGIN SELECTOR -->
+
+          <div class="selector">
+            <button class="tab active" data-role="admin">
+              <i class="fa-solid fa-user-shield"></i>
+
+              Admin
+            </button>
+
+            <button class="tab" data-role="customer">
+              <i class="fa-solid fa-user"></i>
+
+              Customer
+            </button>
+
+            <button class="tab" data-role="employee">
+              <i class="fa-solid fa-user-tie"></i>
+
+              Employee
+            </button>
+          </div>
+
+          <h2 id="title">Administrator Login</h2>
+
+          <p id="subtitle">Login using your administrator credentials</p>
+
+          <form id="loginForm">
+            <input type="hidden" id="role" value="admin" />
+
+            <div class="input-box">
+              <i class="fa-solid fa-envelope"></i>
+
+              <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                required
+              />
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-lock"></i>
+
+              <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+
+            <!-- Inside <div class="options"> -->
+            <div class="options">
+              <label>
+                <input type="checkbox" />
+                Remember Me
+              </label>
+
+              <a href="#" onclick="openForgotPassword(event)">
+                Forgot Password?
+              </a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+          </form>
+
+          <!-- REGISTER -->
+
+          <div id="registerArea" style="display: none">
+            Don't have an account?
+
+            <a href="register.html"> Register Here </a>
+          </div>
+
+          <a href="../index.html" class="back-home"> ← Back to Home </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

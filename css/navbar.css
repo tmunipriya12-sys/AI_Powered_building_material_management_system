@@ -1,0 +1,141 @@
+/* =================== TOP BAR ================= */
+
+.topbar{
+
+background:#071739;
+
+color:white;
+
+height:42px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 60px;
+
+font-size:14px;
+
+}
+
+.topbar span{
+
+margin-right:25px;
+
+}
+
+.topbar i{
+
+color:#FFC107;
+
+margin-right:8px;
+
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+
+height:90px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:0 60px;
+
+background:white;
+
+box-shadow:0px 3px 15px rgba(0,0,0,.08);
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+}
+
+.logo img{
+
+height:60px;
+
+}
+
+nav ul{
+
+display:flex;
+
+list-style:none;
+
+}
+
+nav ul li{
+
+margin:0 18px;
+
+}
+
+nav ul li a{
+
+font-size:17px;
+
+font-weight:500;
+
+color:#222;
+
+transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+color:#f4b400;
+
+}
+
+.active{
+
+color:#f4b400;
+
+}
+
+.buttons{
+
+display:flex;
+
+gap:15px;
+
+}
+
+.login{
+
+padding:12px 22px;
+
+background:white;
+
+border:2px solid #143a73;
+
+border-radius:8px;
+
+font-weight:600;
+
+}
+
+.register{
+
+padding:12px 22px;
+
+background:#f4b400;
+
+border-radius:8px;
+
+font-weight:600;
+
+color:white;
+
+}

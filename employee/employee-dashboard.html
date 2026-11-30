@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Employee Dashboard</title>
+
+    <link rel="stylesheet" href="css/employee-dashboard.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>SNE Employee</h2>
+
+        <ul>
+          <li class="active">
+            <a href="employee-dashboard.html">
+              <i class="fa-solid fa-house"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="my-tasks.html">
+              <i class="fa-solid fa-list-check"></i>
+              My Tasks
+            </a>
+          </li>
+
+          <li>
+            <a href="deliveries.html">
+              <i class="fa-solid fa-truck"></i>
+              Deliveries
+            </a>
+          </li>
+
+          <li>
+            <a href="profile.html">
+              <i class="fa-solid fa-user"></i>
+              Profile
+            </a>
+          </li>
+
+          <li>
+            <a href="#" onclick="logout()">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main -->
+
+      <main class="content">
+        <!-- Topbar -->
+
+        <div class="topbar">
+          <div>
+            <h1>Employee Dashboard</h1>
+            <p>Manage deliveries and assigned orders</p>
+          </div>
+
+          <div class="employee-info">
+
+            <div>
+              <h4 id="employeeName">Sales Executive</h4>
+
+              <span>Employee Portal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner -->
+
+        <section class="banner">
+          <div class="banner-text">
+            <h2>Welcome Back 👋</h2>
+
+            <p>
+              Track deliveries, assign drivers and update live delivery status.
+            </p>
+          </div>
+
+          <img src="../images/truck-banner.png" />
+        </section>
+
+        <!-- Cards -->
+
+        <section class="cards">
+          <div class="card blue">
+            <i class="fa-solid fa-truck-fast"></i>
+
+            <h2 id="todayDeliveries">0</h2>
+
+            <p>Today's Deliveries</p>
+          </div>
+
+          <div class="card orange">
+            <i class="fa-solid fa-clock"></i>
+
+            <h2 id="pendingOrders">0</h2>
+
+            <p>Pending Orders</p>
+          </div>
+
+          <div class="card green">
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h2 id="completedDeliveries">0</h2>
+
+            <p>Completed</p>
+          </div>
+
+          <div class="card purple">
+            <i class="fa-solid fa-users"></i>
+
+            <h2 id="assignedDrivers">0</h2>
+
+            <p>Assigned Drivers</p>
+          </div>
+        </section>
+
+        <!-- Recent Deliveries -->
+
+        <section class="table-section">
+          <div class="section-title">
+            <h2>Recent Deliveries</h2>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Delivery</th>
+
+                  <th>Customer</th>
+
+                  <th>Driver</th>
+
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="recentTable">
+                <tr>
+                  <td colspan="4">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Pending Tasks -->
+
+        <section class="table-section">
+          <div class="section-title">
+            <h2>Today's Pending Tasks</h2>
+          </div>
+
+          <div id="taskList" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/employee-dashboard.js"></script>
+    <script src="../js/logout.js"></script>
+  </body>
+</html>

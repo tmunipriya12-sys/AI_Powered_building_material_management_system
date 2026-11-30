@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | Sri Nageswara Enterprises</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      .nav-public {
+        background: #143a73;
+        padding: 16px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-public a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .nav-public a.back-home {
+        color: #ffc107;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .catalog-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .catalog-header {
+        margin-bottom: 30px;
+      }
+      .catalog-header h1 {
+        font-size: 28px;
+        color: #143a73;
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 25px;
+      }
+      .item-card {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        padding: 16px;
+        text-align: center;
+      }
+      .item-card img {
+        width: 100%;
+        height: 170px;
+        object-fit: contain;
+        background: #f8fafc;
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+      .item-card h3 {
+        font-size: 17px;
+        color: #143a73;
+        margin-bottom: 6px;
+      }
+      .item-card .price {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0b2c6a;
+        margin-bottom: 14px;
+      }
+      .order-btn {
+        display: block;
+        width: 100%;
+        padding: 9px;
+        background: #143a73;
+        color: #ffffff;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .order-btn:hover {
+        background: #0b2c6a;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-public">
+      <a href="../index.html" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+      </a>
+      <div style="display: flex; gap: 20px;">
+        <a href="estimator.html">Material Estimator</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+    <main class="catalog-container">
+      <div class="catalog-header">
+        <h1>Building Materials Catalog</h1>
+        <p style="color: #64748b; font-size: 14px;">Browse available construction materials.</p>
+      </div>
+
+      <div class="products-grid" id="catalogList">
+        <p>Loading products...</p>
+      </div>
+    </main>
+
+    <script>
+      async function loadCatalog() {
+        const container = document.getElementById("catalogList");
+        try {
+          const res = await fetch("http://127.0.0.1:5001/api/products");
+          const result = await res.json();
+          const list = Array.isArray(result) ? result : (result.data || []);
+
+          if (!list.length) {
+            container.innerHTML = "<p>No products available right now.</p>";
+            return;
+          }
+
+          container.innerHTML = list.map(p => {
+            const name = p.product_name || p.name;
+            const price = p.price_per_unit || p.price || "0";
+            const unit = p.unit || "unit";
+            let img = p.image || p.product_image || "images/logo.png";
+            if (!img.startsWith("http") && !img.startsWith("../") && !img.startsWith("images/")) {
+              img = `../images/${img}`;
+            }
+
+            return `
+              <div class="item-card">
+                <img src="${img}" alt="${name}" onerror="this.src='../images/logo.png'">
+                <h3>${name}</h3>
+                <p class="price">₹${Number(price).toLocaleString("en-IN")} <span style="font-size:12px;color:#666;">/ ${unit}</span></p>
+                <a href="../pages/contact.html" class="order-btn">Inquire / Order</a>
+              </div>
+            `;
+          }).join("");
+        } catch (e) {
+          container.innerHTML = "<p style='color:red;'>Unable to load catalog.</p>";
+        }
+      }
+      document.addEventListener("DOMContentLoaded", loadCatalog);
+    </script>
+  </body>
+</html>

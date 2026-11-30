@@ -1,0 +1,254 @@
+body{
+
+background:#eef3fa;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.login-container{
+
+width:1100px;
+
+height:650px;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 10px 40px rgba(0,0,0,.15);
+
+}
+
+/* Left */
+
+.left-panel{
+    flex:1;
+    background:url("../images/login_image.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.logo{
+
+width:140px;
+
+background:white;
+
+padding:12px;
+
+border-radius:12px;
+
+margin-bottom:25px;
+
+}
+
+.left-content{
+width:100%;
+height:100%;
+background:rgba(0,0,0,.35);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+.overlay-content{
+
+color:white;
+
+}
+
+.overlay-content h1{
+
+font-size:42px;
+
+margin:25px 0 10px;
+
+}
+
+.overlay-content h3{
+
+font-size:24px;
+
+margin-bottom:20px;
+
+color:#FFC107;
+
+}
+
+.overlay-content p{
+
+font-size:18px;
+
+line-height:1.7;
+
+}
+
+.logo{
+
+width:140px;
+
+background:white;
+
+padding:12px;
+
+border-radius:12px;
+
+}
+
+.building{
+
+width:350px;
+
+margin:25px 0;
+
+}
+
+.left-panel h2{
+
+font-size:34px;
+
+margin-bottom:10px;
+
+text-align:center;
+
+}
+
+.left-panel p{
+
+text-align:center;
+
+line-height:1.8;
+
+}
+
+/* Right */
+
+.right-panel{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.login-box{
+
+width:380px;
+
+}
+
+.login-box h1{
+
+color:#143a73;
+
+margin-bottom:10px;
+
+}
+
+.login-box p{
+
+color:#777;
+
+margin-bottom:30px;
+
+}
+
+.login-box label{
+
+display:block;
+
+font-weight:600;
+
+margin-top:20px;
+
+margin-bottom:8px;
+
+}
+
+.login-box input[type=text],
+
+.login-box input[type=password]{
+
+width:100%;
+
+padding:14px;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+font-size:16px;
+
+}
+
+.options{
+
+display:flex;
+
+justify-content:space-between;
+
+margin:20px 0;
+
+font-size:14px;
+
+}
+
+.options a{
+
+color:#143a73;
+
+text-decoration:none;
+
+}
+
+.login-box button{
+
+width:100%;
+
+padding:15px;
+
+background:#f4b400;
+
+color:white;
+
+font-size:18px;
+
+font-weight:600;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.login-box button:hover{
+
+background:#d89c00;
+
+}

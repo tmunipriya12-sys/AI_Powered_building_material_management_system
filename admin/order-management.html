@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- SweetAlert2 CSS & JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Order Management</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/order-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- ================= SIDEBAR ================= -->
+
+      <aside class="sidebar">
+        <h2>SNE Admin</h2>
+
+        <ul>
+          <li>
+            <a href="admin-dashboard.html" style="color: white">
+              <i class="fa-solid fa-house"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="customer-management.html" style="color: white">
+              <i class="fa-solid fa-users"></i>
+              Customer Management
+            </a>
+          </li>
+
+          <li>
+            <a href="employee-management.html" style="color: white">
+              <i class="fa-solid fa-user-tie"></i>
+              Employee Management
+            </a>
+          </li>
+
+          <li>
+            <a href="product-management.html" style="color: white">
+              <i class="fa-solid fa-box"></i>
+              Products
+            </a>
+          </li>
+
+          <li>
+            <a href="inventory-management.html" style="color: white">
+              <i class="fa-solid fa-warehouse"></i>
+              Inventory
+            </a>
+          </li>
+
+          <li class="active">
+            <a href="order-management.html">
+              <i class="fa-solid fa-cart-shopping"></i>
+              Orders
+            </a>
+          </li>
+
+          <li>
+            <a href="delivery-management.html" style="color: white">
+              <i class="fa-solid fa-truck"></i>
+              Deliveries
+            </a>
+          </li>
+
+         
+          <li>
+            <a href="review-management.html" style="color: white">
+              <i class="fa-solid fa-star"></i>
+              Customer Reviews</a
+            >
+          </li>
+
+          <li>
+            <a href="settings.html" style="color: white">
+              <i class="fa-solid fa-gear"></i>
+              Settings
+            </a>
+          </li>
+
+          <li>
+            <a href="../auth/login.html">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- ================= CONTENT ================= -->
+
+      <main class="content">
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+          <h1>Order Management</h1>
+
+          <div class="admin">
+            <img src="images/admin.png" />
+
+            <span>Administrator</span>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARDS (STANDARDIZED VIGNETTE) -->
+        <section class="cards">
+          <div class="card">
+            <h2 id="totalOrders">0</h2>
+            <p>Total Orders</p>
+          </div>
+
+          <div class="card">
+            <h2 id="pendingOrders">0</h2>
+            <p>Pending Orders</p>
+          </div>
+
+          <div class="card">
+            <h2 id="deliveredOrders">0</h2>
+            <p>Delivered</p>
+          </div>
+
+          <div class="card">
+            <h2 id="cancelledOrders">0</h2>
+            <p>Cancelled</p>
+          </div>
+        </section>
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search Order" />
+          </div>
+
+          <div class="toolbar-right">
+            <select id="statusFilter">
+              <option>All Orders</option>
+              <option>Pending</option>
+              <option>Confirmed</option>
+              <option>Delivered</option>
+              <option>Cancelled</option>
+            </select>
+
+            <button class="add-order-btn" onclick="openCreateOrderModal()">
+              <i class="fa-solid fa-plus"></i> Add Order
+            </button>
+          </div>
+        </div>
+        <!-- ORDER TABLE -->
+
+        <div class="table-container">
+          <table id="orderTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+
+                <th>Customer</th>
+
+                <th>Materials</th>
+
+                <th>Total Amount</th>
+
+                <th>Order Date</th>
+
+                <th>Delivery Date</th>
+
+                <th>Status</th>
+
+                <th>Driver</th>
+
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="orderTableBody">
+              <tr>
+                <td colspan="9">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+
+        <!-- VIEW ORDER MODAL -->
+
+        <div id="orderModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal()"> &times; </span>
+
+            <h2>Order Details</h2>
+
+            <hr />
+
+            <p><strong>Order ID :</strong> ORD1001</p>
+
+            <p><strong>Customer :</strong> Ramesh</p>
+
+            <p><strong>Phone :</strong> 9876543210</p>
+
+            <p><strong>Address :</strong> Hoskote, Bengaluru</p>
+
+            <p><strong>Products :</strong></p>
+
+            <ul>
+              <li>Cement - 30 Bags</li>
+
+              <li>Steel - 2 Tons</li>
+            </ul>
+
+            <p><strong>Total :</strong> ₹42,500</p>
+
+            <p><strong>Status :</strong> Pending</p>
+
+            <p><strong>Payment :</strong> Pending</p>
+          </div>
+        </div>
+
+        <!-- ASSIGN DRIVER MODAL -->
+        <div id="assignModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeAssign()">&times;</span>
+            <h2>Manage Driver Assignment</h2>
+            <hr />
+
+            <label>Select Driver</label>
+            <select id="driverSelect">
+              <option value="">
+                -- None (Unassign / Revert to Pending) --
+              </option>
+            </select>
+
+            <label>Delivery Date</label>
+            <input type="date" id="deliveryDate" />
+
+            <button class="save-btn" onclick="saveAssignment()">
+              Save Driver Changes
+            </button>
+          </div>
+        </div>
+        <!-- ================= CREATE ORDER MODAL ================= -->
+        <!-- CREATE ORDER MODAL -->
+        <div id="createOrderModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeCreateOrderModal()">&times;</span>
+            <h2>Create Phone / Manual Order</h2>
+            <hr />
+
+            <label>Customer Name *</label>
+            <input
+              type="text"
+              id="orderCustomerInput"
+              list="customerDatalist"
+              placeholder="Type or select customer name..."
+              autocomplete="off"
+              onchange="handleCustomerSelection()"
+            />
+            <datalist id="customerDatalist"></datalist>
+            <input type="hidden" id="selectedCustomerId" value="" />
+
+            <label>Customer Phone (Optional / For new customer)</label>
+            <input
+              type="text"
+              id="orderCustomerPhone"
+              placeholder="Enter phone number..."
+            />
+
+            <label>Order Date *</label>
+            <input type="date" id="orderDateInput" required />
+
+            <label>Delivery Date (Optional)</label>
+            <input type="date" id="orderDeliveryDateInput" />
+
+            <label>Assign Driver (Optional)</label>
+            <select id="orderDriverSelect">
+              <option value="">-- Assign Later --</option>
+            </select>
+
+            <label>Materials & Quantity *</label>
+            <div id="productRowsContainer"></div>
+
+            <button
+              type="button"
+              class="add-item-btn"
+              onclick="addProductRow()"
+            >
+              <i class="fa-solid fa-plus"></i> Add Material
+            </button>
+
+            <div class="total-display">
+              <strong>Grand Total: </strong>
+              <span>₹<span id="displayGrandTotal">0.00</span></span>
+            </div>
+
+            <button
+              class="save-btn"
+              id="saveOrderBtn"
+              onclick="submitCreateOrder()"
+            >
+              Save Order
+            </button>
+          </div>
+        </div>
+        <!-- TWO-CHOICE DELETE/CANCEL MODAL -->
+        <div id="deleteActionModal" class="modal">
+          <div
+            class="modal-content"
+            style="max-width: 480px; text-align: center"
+          >
+            <span class="close" onclick="closeDeleteActionModal()"
+              >&times;</span
+            >
+            <h2 style="color: #dc3545">
+              <i class="fa-solid fa-triangle-exclamation"></i> Manage Order
+            </h2>
+            <hr />
+            <p id="deleteActionText" style="font-size: 16px; margin: 20px 0">
+              What action would you like to perform for this order?
+            </p>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 20px;
+              "
+            >
+              <button
+                type="button"
+                style="
+                  background: #fd7e14;
+                  color: white;
+                  padding: 12px;
+                  font-weight: 600;
+                "
+                onclick="confirmCancelOrderOnly()"
+              >
+                <i class="fa-solid fa-ban"></i> Cancel Order (Keep History)
+              </button>
+
+              <button
+                type="button"
+                style="
+                  background: #dc3545;
+                  color: white;
+                  padding: 12px;
+                  font-weight: 600;
+                "
+                onclick="confirmPermanentDeleteOrder()"
+              >
+                <i class="fa-solid fa-trash"></i> Delete Permanently (Erase
+                Record)
+              </button>
+
+              <button
+                type="button"
+                style="background: #6c757d; color: white; padding: 10px"
+                onclick="closeDeleteActionModal()"
+              >
+                Back / Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+        <script src="js/order-management.js"></script>
+      </main>
+    </div>
+  </body>
+</html>
